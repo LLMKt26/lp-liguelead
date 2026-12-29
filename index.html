@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LigueLead | Venda no automático com todos os canais em um só painel</title>
+<meta name="description" content="Ligação na sua voz, SMS, SMS Flash, RCS, ligação com IA, número virtual e notificação push. Entenda o que cada canal faz e como montar uma régua que vende sozinha." />
+<meta name="theme-color" content="#F3F3F3" />
+<meta name="robots" content="noindex" />
+<link rel="icon" type="image/png" href="icone-ll.png" />
+<style>
+  @font-face{font-family:'Crack';src:url('fonts/crack-grotesk-light.woff') format('woff');font-weight:300;font-display:swap}
+  @font-face{font-family:'Crack';src:url('fonts/crack-grotesk-medium.woff') format('woff');font-weight:500;font-display:swap}
+  @font-face{font-family:'Crack';src:url('fonts/crack-grotesk-bold.woff') format('woff');font-weight:700;font-display:swap}
+  :root{--bg:#F3F3F3;--card:#FFFFFF;--navy:#262655;--text:#333333;--muted:#6B6B76;--line:#E3E3E8;--teal:#1BCCAE;--teal-soft:#F1FCF9;--teal-ink:#077E70;--purple:#5828CE;--purple-hover:#4A1FB0}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:'Crack',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:300;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{color:var(--navy);font-weight:300;line-height:1.12;margin:0;letter-spacing:-.01em}
+  h1 b,h2 b,h3 b{font-weight:700}
+  h1{font-size:clamp(36px,5vw,60px)}
+  h2{font-size:clamp(27px,3.6vw,40px)}
+  p{margin:0}
+  b,strong{font-weight:700}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  section{padding:76px 0}
+  .alt{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .label{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:99px;background:#E6E6EA;color:var(--navy);font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:18px}
+  .alt .label{background:#EEEEF2}
+  .label svg{width:16px;height:16px;color:var(--teal)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--purple);color:#fff;font:inherit;font-weight:700;font-size:17px;text-decoration:none;border:0;border-radius:12px;padding:16px 28px;cursor:pointer;transition:background .15s}
+  .btn:hover{background:var(--purple-hover)}
+  .btn:focus-visible,a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+  .sub{color:var(--muted);font-size:14px;margin-top:12px}
+  .sub-sec{font-size:19px;color:var(--muted);margin-top:12px;max-width:760px}
+  .centro{text-align:center}
+  .centro .sub-sec{margin-left:auto;margin-right:auto}
+
+  header{padding:18px 0}
+  header .wrap{display:flex;justify-content:space-between;align-items:center}
+  header a.link{color:var(--navy);font-weight:500;font-size:15px;text-decoration:none}
+
+  /* dobra 1 */
+  .hero{padding:30px 0 76px}
+  .hero .wrap.topo{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+  .hero p.lead{font-size:20px;margin:20px 0 26px;max-width:540px}
+  .canais-mini{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none}
+  .canais-mini li{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 13px 6px 7px;font-size:14px;font-weight:500;color:var(--navy)}
+  .canais-mini i{width:22px;height:22px;border-radius:50%;background:var(--teal-soft);display:grid;place-items:center;color:var(--teal-ink)}
+  .canais-mini svg{width:13px;height:13px}
+
+  /* régua no topo (mesmo desenho do vídeo) */
+  .regua{position:relative;border-radius:30px;padding:26px 24px 30px;overflow:hidden;background:#F2F3F6;border:1px solid var(--line);box-shadow:0 30px 70px -40px rgba(38,38,85,.45)}
+  .regua::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(38,38,85,.17) 1px,transparent 1.3px);background-size:18px 18px}
+  .r-bar{position:relative;display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:22px;box-shadow:0 10px 22px -16px rgba(38,38,85,.4)}
+  .r-bar small{display:block;font-size:11.5px;color:var(--muted);font-weight:500}
+  .r-bar b{display:block;color:var(--navy);font-size:17px;line-height:1.15}
+  .r-bar .tg{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--teal-ink)}
+  .r-bar .tg i{width:40px;height:22px;border-radius:99px;background:var(--teal);position:relative}
+  .r-bar .tg i::after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff}
+  .nos{position:relative;display:grid;gap:0;max-width:330px;margin:0 auto}
+  .no{position:relative;display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid #CDEFE8;border-radius:14px;padding:10px 12px;box-shadow:0 8px 18px -14px rgba(38,38,85,.5);opacity:0;transform:translateY(10px);animation:entra .5s ease forwards}
+  .no + .no{margin-top:22px}
+  .no + .no::before{content:"";position:absolute;left:50%;top:-23px;width:2px;height:22px;background:#9FE3D5}
+  .no .ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff}
+  .no .ic svg{width:18px;height:18px}
+  .no small{display:block;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+  .no b{display:block;font-size:14.5px;color:var(--navy);line-height:1.2}
+  .no em{margin-left:auto;font-style:normal;font-size:11px;font-weight:700;color:var(--teal-ink);background:var(--teal-soft);border:1px solid #CFF3EB;border-radius:8px;padding:4px 8px;white-space:nowrap}
+  .no.ini .ic{background:#0E2A3A}.no.ini small{color:#0E2A3A}
+  .no.acao .ic{background:var(--purple)}.no.acao small{color:var(--purple)}
+  .no.atraso .ic{background:#E3A008}.no.atraso small{color:#9A6B00}
+  .no.cond .ic{background:#2F6FEB}.no.cond small{color:#2F6FEB}
+  .no.fim .ic{background:#1F9D55}.no.fim small{color:#1F9D55}
+  .no:nth-child(1){animation-delay:.1s}.no:nth-child(2){animation-delay:.35s}.no:nth-child(3){animation-delay:.6s}.no:nth-child(4){animation-delay:.85s}.no:nth-child(5){animation-delay:1.1s}.no:nth-child(6){animation-delay:1.35s}
+  @keyframes entra{to{opacity:1;transform:none}}
+  .selo-venda{position:absolute;z-index:2;right:16px;bottom:18px;transform:rotate(-6deg);background:#1F9D55;color:#fff;font-weight:700;font-size:14px;border-radius:10px;padding:8px 12px;box-shadow:0 12px 24px -12px rgba(31,157,85,.8);opacity:0;animation:entra .5s ease 1.7s forwards}
+  @media (prefers-reduced-motion:reduce){.no,.selo-venda{animation:none;opacity:1;transform:none}.selo-venda{transform:rotate(-6deg)}}
+
+  .fatos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+  .fato{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+  .fato b{display:block;font-size:30px;line-height:1.05;color:var(--navy)}
+  .fato span{font-size:14.5px;color:var(--muted)}
+
+  /* por que vários canais: linha do tempo */
+  .jornada{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+  .jornada::before{content:"";position:absolute;left:12.5%;right:12.5%;top:23px;height:3px;border-radius:3px;background:linear-gradient(90deg,#1BCCAE,#5828CE)}
+  .j-et{position:relative;display:flex;flex-direction:column;align-items:center}
+  .j-no{position:relative;z-index:1;width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 6px var(--card),0 10px 20px -10px rgba(38,38,85,.5);margin-bottom:18px}
+  .j-no span{width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;display:grid;place-items:center;font-size:16px}
+  .j-et:nth-child(1) .j-no span{background:#14B89C}.j-et:nth-child(2) .j-no span{background:#2E8FB8}.j-et:nth-child(3) .j-no span{background:#4A5BC7}.j-et:nth-child(4) .j-no span{background:#5828CE}
+  .j-card{flex:1;width:100%;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:20px;transition:transform .2s,box-shadow .2s}
+  .j-card:hover{transform:translateY(-4px);box-shadow:0 22px 40px -28px rgba(38,38,85,.5)}
+  .j-mom{display:block;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--teal-ink);margin-bottom:6px}
+  .j-card h3{font-size:20px;font-weight:700;margin-bottom:6px}
+  .j-card p{font-size:15px;line-height:1.5;margin-bottom:16px}
+  .pv{margin-top:auto;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:0 10px 22px -18px rgba(38,38,85,.6);height:76px}
+  .pv b{display:block;font-size:13px;color:var(--navy);line-height:1.2;white-space:nowrap}
+  .pv > div{min-width:0}
+  .pv small{display:block;font-size:12px;color:var(--muted);line-height:1.3}
+  .pv > i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff}
+  .pv > i svg{width:17px;height:17px}
+  .pv-lig{background:#0F2224;border-color:#0F2224}.pv-lig b{color:#fff}.pv-lig small{color:#8FB5B0}.pv-lig > i{background:#34C759}
+  .pv-lig .eq{margin-left:auto;display:flex;align-items:flex-end;gap:2px;height:18px}
+  .pv-lig .eq u{width:3px;border-radius:2px;background:#1BCCAE;animation:eq 1s ease-in-out infinite}
+  .pv-lig .eq u:nth-child(1){height:8px}.pv-lig .eq u:nth-child(2){height:16px;animation-delay:.2s}.pv-lig .eq u:nth-child(3){height:11px;animation-delay:.4s}.pv-lig .eq u:nth-child(4){height:14px;animation-delay:.6s}
+  @keyframes eq{50%{transform:scaleY(.45)}}
+  .pv-rcs .mk{flex:none;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+  .pv-rcs b em{font-style:normal;display:inline-grid;place-items:center;width:13px;height:13px;border-radius:50%;background:#0B57D0;color:#fff;font-size:8px;vertical-align:1px}
+  .pv-rcs .bt{margin-left:auto;flex:none;font-size:11px;font-weight:700;color:#0B57D0;background:#EEF2FB;border-radius:8px;padding:6px 8px}
+  .pv-rcs b{white-space:nowrap}
+  .pv-fl{flex-direction:column;gap:0;align-items:stretch;text-align:center;background:#2C2C30;border-color:#2C2C30;padding:9px 12px 0}
+  .pv-fl b{color:#fff}.pv-fl small{color:#D9D9DE;margin:2px 0 7px}
+  .pv-fl span{border-top:1px solid rgba(255,255,255,.16);font-size:12.5px;font-weight:600;color:#0A84FF;padding:6px 0}
+  .pv-ok{background:#ECFAF3;border-color:#C6EBD7}.pv-ok > i{background:#1F9D55}.pv-ok b{color:#14663A}
+  .j-can{display:flex;flex-direction:column;gap:7px;margin-top:14px;min-height:86px}
+  .j-can span{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;color:var(--navy)}
+  .j-can i{flex:none;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;color:#fff}
+  .j-can i svg{width:13px;height:13px}
+  @media (prefers-reduced-motion:reduce){.pv-lig .eq u{animation:none}}
+  @media (max-width:960px){.jornada{grid-template-columns:1fr 1fr}.jornada::before{display:none}}
+  @media (max-width:560px){
+    .jornada{grid-template-columns:1fr;gap:0;padding-left:0}
+    .jornada::before{display:block;left:23px;right:auto;top:24px;bottom:24px;width:3px;height:auto;background:linear-gradient(180deg,#1BCCAE,#5828CE)}
+    .j-et{flex-direction:row;align-items:flex-start;gap:14px;padding-bottom:16px}
+    .j-no{margin:0;flex:none}
+  }
+
+  /* canais, um por um */
+  .canais{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:36px}
+  .canal{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 18px 40px -34px rgba(38,38,85,.45);display:flex;flex-direction:column}
+  .canal.largo{grid-column:1/-1}
+  .c-top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+  .c-top .ic{flex:none;width:52px;height:52px;border-radius:15px;background:var(--teal-soft);border:1px solid #CFF3EB;display:grid;place-items:center;color:var(--teal-ink)}
+  .c-top .ic svg{width:26px;height:26px}
+  .c-top h3{font-size:23px;font-weight:700}
+  .c-top small{display:block;font-size:13px;font-weight:500;color:var(--teal-ink);letter-spacing:.02em}
+  .canal > p{font-size:16.5px}
+  .c-linhas{display:grid;gap:10px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+  .c-linhas div{display:grid;grid-template-columns:118px 1fr;gap:12px;font-size:15px;line-height:1.45}
+  .c-linhas dt,.c-linhas b{color:var(--navy);font-weight:700}
+  .c-ex{margin-top:16px;background:var(--bg);border:1px dashed #CFD0DA;border-radius:14px;padding:12px 14px;font-size:14.5px;color:var(--navy)}
+  .c-ex b{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+
+  /* réguas prontas (Flow) */
+  .escuro{background:#07090C;color:#DDE3E6}
+  .escuro h2{color:#fff}
+  .escuro .label{background:#10161A;color:#F3F3F3;border:1px solid #1D2A2E}
+  .escuro .sub-sec{color:#A3A7B3}
+  .flows{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+  .flow{background:#0F1418;border:1px solid #1D2A2E;border-radius:22px;padding:22px}
+  .flow h3{color:#fff;font-size:19px;font-weight:700;margin-bottom:4px}
+  .flow > p{font-size:14.5px;color:#8A8F9B;margin-bottom:16px}
+  .passo-f{position:relative;display:flex;gap:12px;align-items:center;background:#151C21;border:1px solid #223038;border-radius:12px;padding:10px 12px;font-size:14.5px;color:#E6EBEE}
+  .passo-f + .passo-f{margin-top:16px}
+  .passo-f + .passo-f::before{content:"";position:absolute;left:26px;top:-17px;width:2px;height:16px;background:#2C5F57}
+  .passo-f i{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-style:normal;color:#fff}
+  .passo-f i svg{width:15px;height:15px}
+  .passo-f.g i{background:#0E2A3A;border:1px solid #2E4B5C}.passo-f.a i{background:var(--purple)}.passo-f.e i{background:#E3A008}.passo-f.c i{background:#2F6FEB}.passo-f.v i{background:#1F9D55}
+  .nota-flow{display:flex;gap:10px;align-items:flex-start;margin-top:26px;font-size:14px;color:#8A8F9B;max-width:760px}
+  .nota-flow svg{flex:none;margin-top:2px;color:var(--teal)}
+
+  /* integrações */
+  .eco{--black:#0B0B0F;--black-2:#16161C;--black-line:#26262E;--on-black:#F3F3F3;--on-black-muted:#A3A3AD;display:grid;grid-template-columns:.8fr 1.2fr;gap:36px 40px;align-items:center;background:var(--black);color:var(--on-black);border-radius:24px;padding:44px 40px 44px 48px;overflow:hidden}
+  .eco-copy{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+  .eco-copy .label{background:var(--black-2);color:var(--on-black);margin:0}
+  .eco-copy h3{font-size:clamp(26px,3vw,34px);line-height:1.15;font-weight:300;color:#fff;letter-spacing:-.01em}
+  .eco-copy h3 span{color:var(--teal);font-weight:700}
+  .eco-copy p{font-size:16.5px;color:var(--on-black-muted);max-width:420px}
+  .eco-copy .eco-list{font-size:14.5px;line-height:1.55;padding-top:14px;border-top:1px solid var(--black-line)}
+  .eco-copy .eco-list b{color:#fff}
+  .eco-img{display:block;width:100%;height:auto}
+  .eco-all{grid-column:1 / -1;display:flex;flex-direction:column;gap:12px;padding-top:30px;border-top:1px solid var(--black-line);margin:0 -40px 0 -48px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+  .eco-run ul{list-style:none;margin:0;display:flex;gap:12px;width:max-content;padding:0 12px 0 0;will-change:transform;backface-visibility:hidden;animation:tk 80s linear infinite}
+  .eco-run.b ul{animation-direction:reverse;animation-duration:90s}
+  .eco-all:hover .eco-run ul{animation-play-state:paused}
+  .eco-run li{display:flex;align-items:center;gap:10px;flex:0 0 auto;padding:8px 16px 8px 8px;background:var(--black-2);border:1px solid var(--black-line);border-radius:99px;font-size:14px;font-weight:500;color:#fff;line-height:1;white-space:nowrap}
+  .eco-run img{width:34px;height:34px;border-radius:50%;flex:0 0 auto}
+  @keyframes tk{to{transform:translateX(-50%)}}
+  @media(max-width:980px){.eco{grid-template-columns:1fr;gap:28px;padding:36px 28px}.eco-img{max-width:560px;margin:0 auto}.eco-all{margin:0 -28px}}
+  @media(max-width:560px){.eco{padding:28px 16px 24px}.eco-copy{padding:0 4px}.eco-img{margin:-6px auto -10px}.eco-all{margin:0 -16px;padding-top:24px;gap:10px}.eco-run ul{gap:10px;padding-right:10px;animation-duration:70s}.eco-run li{font-size:13px;padding:6px 13px 6px 6px;gap:8px}.eco-run img{width:30px;height:30px}}
+  @media(prefers-reduced-motion:reduce){.eco-run ul{animation:none;flex-wrap:wrap;width:auto;justify-content:center}.eco-run li[aria-hidden]{display:none}.eco-all{mask-image:none;-webkit-mask-image:none;margin:0}}
+
+  /* mercados */
+  .mercados{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+  .mercado{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+  .mercado b{display:block;color:var(--navy);font-size:18px;margin-bottom:4px}
+  .mercado span{font-size:15px;color:var(--text)}
+
+  /* quem usa (padrão do site) */
+  .experts-row{margin-top:32px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .experts-track{display:flex;gap:30px;width:max-content;will-change:transform;backface-visibility:hidden;animation:tk 70s linear infinite}
+  .experts-row:hover .experts-track{animation-play-state:paused}
+  .xp{display:flex;flex-direction:column;align-items:center;gap:10px;width:96px;flex:none}
+  .xp img{width:72px;height:72px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff,0 6px 16px -6px rgba(38,38,85,.25)}
+  .xp.emp .lg{width:72px;height:72px;border-radius:50%;overflow:hidden;display:grid;place-items:center;box-shadow:0 0 0 3px #fff,0 6px 16px -6px rgba(38,38,85,.25)}
+  .xp.emp .lg img{width:84%;height:84%;object-fit:contain;border-radius:0;box-shadow:none}
+  .xp span{font-size:12.5px;line-height:1.25;color:var(--navy);font-weight:500}
+  .experts-foot{margin-top:26px;font-size:16.5px;font-weight:500;color:var(--navy)}
+  @media(max-width:720px){.experts-track{animation-duration:40s}.experts-foot{font-size:15.5px}}
+
+  /* cadastro */
+  .compra{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;margin-top:36px}
+  .depois{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+  .depois h3{font-size:22px;font-weight:700;margin-bottom:6px}
+  .depois > p{color:var(--muted);font-size:15.5px}
+  .depois ol{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:16px;counter-reset:d}
+  .depois li{display:grid;grid-template-columns:36px 1fr;gap:12px;counter-increment:d}
+  .depois li::before{content:counter(d);width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
+  .depois li b{display:block;color:var(--navy)}
+  .depois li span{font-size:15.5px}
+  form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+  form h3{font-size:22px;font-weight:700;margin-bottom:4px}
+  label{display:block;font-weight:500;font-size:14.5px;color:var(--navy);margin:16px 0 6px}
+  input[type=text],input[type=tel],input[type=email]{width:100%;font:inherit;font-weight:300;font-size:16px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px 14px}
+  form .btn{width:100%;margin-top:22px}
+  #aviso{margin-top:12px;font-size:14.5px;font-weight:500;color:#B3261E;min-height:20px}
+  .qtopo{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:500;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+  .qbarra{height:6px;border-radius:9px;background:var(--line);margin:10px 0 20px;overflow:hidden}
+  .qbarra i{display:block;height:100%;width:0;background:var(--teal);border-radius:9px;transition:width .25s}
+  .qperg{font-size:22px;font-weight:700;color:var(--navy);line-height:1.25}
+  .qdica{color:var(--muted);font-size:15px;margin:6px 0 16px}
+  .qopts{display:grid;gap:10px}
+  .qopt{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;font-size:16px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;transition:border-color .15s,background .15s}
+  .qopt:hover,.qopt.sel{border-color:var(--teal);background:var(--teal-soft)}
+  .qopt svg{flex:none;width:18px;height:18px;color:var(--teal-ink)}
+  .qvolta{display:inline-flex;align-items:center;gap:6px;margin-top:16px;background:none;border:0;font:inherit;font-size:14.5px;color:var(--muted);cursor:pointer;padding:4px 0}
+  .qaceite{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:13.5px;color:var(--muted);line-height:1.45;cursor:pointer}
+  .qaceite input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--purple)}
+  .qaceite a{color:var(--navy)}
+  .qseg{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
+  .ok-crm{text-align:center;padding:12px 4px}
+  .ok-crm i{width:56px;height:56px;border-radius:50%;background:var(--teal-soft);color:var(--teal-ink);display:grid;place-items:center;margin:0 auto 14px}
+  .ok-crm i svg{width:28px;height:28px}
+  .ok-crm h3{margin:0 0 8px}
+  .ok-crm p{color:var(--muted);margin:0}
+  .qramo{margin-top:16px}
+  .qramo label{display:block;font-weight:600;color:var(--navy);margin-bottom:6px}
+  .qramo-aviso{color:#C0392B;font-size:14px;margin-top:8px}
+  .qramo-aviso:empty{display:none}
+
+  /* dúvidas */
+  .faq{max-width:780px;margin:32px auto 0}
+  details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 22px;margin-bottom:12px}
+  summary{cursor:pointer;font-weight:700;color:var(--navy);padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-weight:300;font-size:24px;line-height:1;color:var(--teal-ink)}
+  details[open] summary::after{content:"\2212"}
+  details p{padding:0 0 20px}
+  .fecho{text-align:center;margin-top:44px}
+  footer{padding:28px 0 96px;color:var(--muted);font-size:13.5px;text-align:center}
+  .foot-links{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 22px;margin:10px 0 6px}
+  .foot-links a{color:var(--navy);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+  .foot-meta{margin:0;font-size:12.5px}
+  .foot-aviso{margin:10px auto 0;font-size:11.5px;line-height:1.5;max-width:720px;opacity:.85}
+
+  @media (max-width:960px){
+    .mercados{grid-template-columns:1fr 1fr}
+    .flows{grid-template-columns:1fr}
+  }
+  @media (max-width:860px){
+    section{padding:54px 0}
+    .hero .wrap.topo,.compra{grid-template-columns:1fr;gap:32px}
+    .hero .btn{width:100%}
+    .fatos{grid-template-columns:1fr;gap:10px;margin-top:30px}
+    .fato{padding:14px 16px}.fato b{font-size:24px}
+    .regua{padding-bottom:64px}
+    .selo-venda{bottom:14px;right:50%;margin-right:-74px}
+    .canais{grid-template-columns:1fr}
+    .canal{padding:20px}
+    .c-linhas div{grid-template-columns:1fr;gap:2px}
+  }
+  @media (max-width:560px){
+    .mercados{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+  /* ilustrações dos canais */
+  .viz{margin-top:auto;padding:16px;border-radius:16px;background:#F2F3F6;border:1px solid var(--line);position:relative;overflow:hidden;min-height:168px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+  .c-linhas{margin-bottom:18px}
+  .viz::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(38,38,85,.13) 1px,transparent 1.3px);background-size:16px 16px;pointer-events:none}
+  .viz > *{position:relative}
+  .viz .leg{font-size:13.5px;color:var(--muted);text-align:center}
+  .v-flash{align-items:center}
+  .v-rcs{flex-direction:row;align-items:center;gap:14px}
+  .v-push{padding:0;justify-content:flex-start;gap:0}
+  .v-push::before{top:34px}
+  .v-push .nav{display:flex;align-items:center;gap:6px;background:#E4E6EE;padding:9px 12px;border-bottom:1px solid var(--line)}
+  .v-push .nav span{width:9px;height:9px;border-radius:50%;background:#C2C5D0}
+  .v-push .nav i{font-style:normal;margin-left:10px;flex:1;max-width:280px;background:#fff;border-radius:99px;padding:3px 12px;font-size:11.5px;color:var(--muted)}
+  .v-push .notif{align-self:flex-end;margin:18px 16px 18px;width:min(380px,calc(100% - 32px));display:flex;gap:12px;background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 18px 34px -16px rgba(20,20,45,.5)}
+  .v-push .fav{flex:none;width:38px;height:38px;border-radius:10px;background:var(--teal);color:#04332C;font-weight:700;display:grid;place-items:center}
+  .v-push small{display:block;font-size:11.5px;color:var(--muted)}
+  .v-push b{display:block;font-size:14.5px;color:#1F1F1F;line-height:1.25}
+  .v-push .notif span:not(.fav){display:block;font-size:13px;color:#5F6370}
+  .canal.largo{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+  .canal.largo > .c-top,.canal.largo > p,.canal.largo > .c-linhas{grid-column:1}
+  .canal.largo > .viz{grid-column:2;grid-row:1 / span 3;margin:0;align-self:stretch}
+  @media (max-width:860px){
+    .canal.largo{display:flex}
+    .canal.largo > .viz{margin-top:auto}
+    .v-rcs .rcs-cab{width:76px}
+  }
+
+  /* ===== mockups de celular (carcaça das LPs RCS e NV) ===== */
+  .fone{position:relative;width:268px;aspect-ratio:9/18.7;border-radius:48px;padding:9px;
+    background:linear-gradient(150deg,#55565F 0%,#17171C 22%,#0B0B0F 60%,#3C3D45 100%);
+    box-shadow:0 0 0 1px #6C6D77,inset 0 0 0 1.5px #000,0 50px 80px -34px rgba(20,20,45,.6),0 18px 30px -18px rgba(20,20,45,.35)}
+  .fone::before,.fone::after{content:"";position:absolute;width:3px;border-radius:2px;background:#2B2C33}
+  .fone::before{left:-3px;top:112px;height:54px;box-shadow:0 68px 0 #2B2C33}
+  .fone::after{right:-3px;top:150px;height:78px}
+  .vidro{position:relative;height:100%;border-radius:40px;background:#fff;overflow:hidden;display:flex;flex-direction:column;font-family:-apple-system,'SF Pro Text','Segoe UI',system-ui,sans-serif;font-weight:400}
+  .ilha{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:86px;height:25px;border-radius:99px;background:#000}
+  .barra{display:flex;justify-content:space-between;align-items:center;padding:14px 24px 0;font-size:13px;font-weight:600;color:#0B0B0F}
+  .barra span{display:flex;gap:5px;align-items:center}
+  .miolo{padding:34px 22px 0;text-align:center}
+  .miolo .app{width:54px;height:54px;border-radius:15px;background:linear-gradient(160deg,#2FE0C2,#12B598);display:grid;place-items:center;margin:0 auto 14px;box-shadow:0 10px 18px -8px rgba(18,181,152,.7)}
+  .miolo h3{font-family:inherit;font-size:19px;font-weight:700;color:#0B0B0F;letter-spacing:-.02em}
+  .miolo p{font-size:12.5px;line-height:1.4;color:#70717C;margin:7px 0 18px}
+  .digitos{display:flex;justify-content:center;gap:6px}
+  .digitos span{width:28px;height:38px;border-radius:9px;background:#F1FCF9;border:1.5px solid #9FE8D9;display:grid;place-items:center;font-weight:700;font-size:18px;color:#0B0B0F}
+  .digitos span:nth-child(4){margin-left:9px}
+  .miolo .ok{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:13px;font-weight:600;color:#077E70;background:#E7FAF5;border-radius:99px;padding:6px 12px}
+  .teclado{margin-top:auto;background:#D9DBE1;padding:8px 6px 26px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .teclado b{background:#fff;border-radius:7px;height:36px;display:grid;place-items:center;font-size:19px;font-weight:400;color:#0B0B0F;box-shadow:0 1px 0 rgba(0,0,0,.25)}
+  .teclado b.v{background:transparent;box-shadow:none}
+  .home{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:108px;height:4.5px;border-radius:9px;background:#0B0B0F}
+  .mac{max-width:960px;margin:46px auto 0;padding:0 7%}
+  .mac .tampa{position:relative;background:#0B0B0F;border-radius:22px 22px 6px 6px;padding:13px 13px 17px;box-shadow:0 0 0 1.5px #74757F,inset 0 0 0 1px #2C2D35}
+  .mac .tampa::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:13%;height:13px;background:#0B0B0F;border-radius:0 0 9px 9px;z-index:2}
+  .mac .tela{container-type:inline-size;aspect-ratio:16/10;border-radius:7px;overflow:hidden;background:#F4F5F8}
+  .mac .corpo{position:relative;height:20px;margin:0 -8.2%;border-radius:3px 3px 22px 22px;background:linear-gradient(180deg,#F3F4F7 0%,#DADBE1 45%,#A9ABB4 100%);box-shadow:inset 0 1px 0 #fff,0 34px 40px -22px rgba(20,20,45,.5)}
+  .mac .corpo::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:14%;height:8px;background:linear-gradient(180deg,#B9BBC4,#D4D5DC);border-radius:0 0 10px 10px}
+  .vidro.msg{background:#F7F8FC}
+  .gm-top{display:flex;align-items:center;gap:9px;padding:44px 14px 10px;background:#fff;border-bottom:1px solid #ECEEF4}
+  .gm-top .lg{width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid #E1E4EC;display:grid;place-items:center;overflow:hidden;flex:none}
+  .gm-top .lg img{width:24px;height:24px}
+  .gm-top b{display:flex;align-items:center;gap:4px;font-size:14px;color:#1F1F1F}
+  .gm-top small{display:block;font-size:11px;color:#6B6F7A}
+  .gm-corpo{padding:10px 10px 0;display:flex;flex-direction:column;gap:8px}
+  .gm-data{align-self:center;font-size:10.5px;color:#6B6F7A;font-weight:500}
+  .card-rcs{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  .card-rcs .midia{position:relative;aspect-ratio:2/1;background:linear-gradient(90deg,rgba(6,28,25,.82) 0%,rgba(6,28,25,.45) 42%,rgba(6,28,25,0) 68%),url(assets/capa-aula-rcs.webp) 78% 38%/cover;color:#fff;padding:12px 14px;display:flex;flex-direction:column;justify-content:flex-end}
+  .card-rcs .midia small{font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+  .card-rcs .midia strong{font-size:17px;line-height:1.1}
+  .card-rcs .midia i{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
+  .card-rcs .tx{padding:11px 13px 4px}
+  .card-rcs .tx b{display:block;font-size:14px;color:#1F1F1F;line-height:1.25}
+  .card-rcs .tx span{display:block;font-size:12px;color:#5F6370;margin-top:3px;line-height:1.35}
+  .card-rcs .bt{margin:8px 8px 0;display:grid;gap:2px}
+  .card-rcs .bt span{display:flex;align-items:center;justify-content:center;gap:6px;height:36px;background:#F1F3F9;font-size:12.5px;font-weight:600;color:#0B57D0}
+  .card-rcs .bt span:first-child{border-radius:10px 10px 4px 4px}
+  .card-rcs .bt span:last-child{border-radius:4px 4px 10px 10px;margin-bottom:8px}
+  .gm-lida{align-self:flex-end;font-size:10.5px;color:#6B6F7A;display:flex;align-items:center;gap:4px}
+  .gm-campo{margin-top:auto;display:flex;align-items:center;gap:8px;padding:10px 12px 28px}
+  .gm-campo span{flex:1;height:34px;border-radius:99px;background:#EDF0F7;font-size:12px;color:#80848F;display:flex;align-items:center;padding:0 14px}
+  .gm-campo i{width:34px;height:34px;border-radius:50%;background:#D3E3FD;display:grid;place-items:center}
+  .card-rcs.g4 .midia-img{display:block;width:100%;height:auto;aspect-ratio:582/750}
+  .cel-rcs .gm-corpo{gap:6px;padding-top:6px}
+  .cel-rcs .gm-lida,.cel-rcs .gm-data{font-size:9.5px}
+  .card-rcs.g4 .tx{padding:8px 11px 2px}.card-rcs.g4 .bt{margin-top:6px}.card-rcs.g4 .bt span{height:30px}
+  .card-rcs.g4 .tx span{-webkit-line-clamp:2}
+  .cel-rcs .gm-campo,.cel-rcs .gm-lida{display:none}
+  .card-rcs.g4 .tx span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .hero h1{font-size:clamp(32px,3.9vw,46px)}
+  .card-rcs.g4 .tx b{font-size:13.5px}.card-rcs.g4 .tx span{font-size:11.5px}
+  .card-rcs.g4 .bt span{border-radius:10px !important;margin-bottom:8px}
+  .viz.tem-cel{padding:22px 0 0;min-height:0;height:340px;justify-content:flex-start;align-items:center}
+  .viz.tem-cel::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(180deg,rgba(242,243,246,0),#F2F3F6);z-index:3}
+  .cel{zoom:.8}
+  .cel .fone{width:268px}
+  .cel-rcs .fone{box-shadow:0 0 0 1px #6C6D77,inset 0 0 0 1.5px #000,0 40px 60px -34px rgba(20,20,45,.55)}
+  .c-lig-v{background:linear-gradient(190deg,#1E4B52 0%,#14283A 45%,#0A0F1C 100%);color:#fff}
+  .c-lig-v .barra,.c-sms-v .barra,.c-flash-v .barra{color:#fff}
+  .ch{text-align:center;padding-top:40px}
+  .ch small{font-size:13px;opacity:.65;font-variant-numeric:tabular-nums}
+  .ch b{display:block;font-size:22px;font-weight:400;margin-top:2px}
+  .ch .on{display:flex;justify-content:center;align-items:center;gap:4px;height:56px;margin-top:30px}
+  .ch .on i{width:5px;border-radius:5px;background:#1BCCAE}
+  .ch p{font-size:12.5px;color:#9DB5B2;margin-top:6px}
+  .ch .bts{display:flex;justify-content:center;gap:18px;margin-top:34px}
+  .ch .bts span{font-size:10.5px;opacity:.8}
+  .ch .bts i{display:block;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.16);margin:0 auto 5px}
+  .ch em{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#FF3B30;margin:24px auto 0;transform:rotate(135deg)}
+  .c-sms-v,.c-flash-v{background:linear-gradient(180deg,#1C3B4A 0%,#0E1B2B 55%,#090D16 100%);color:#fff}
+  .bloq{text-align:center;padding-top:22px}
+  .bloq .hora{font-size:58px;font-weight:600;letter-spacing:-.02em;line-height:1}
+  .bloq .data{font-size:12.5px;opacity:.8;margin-top:4px}
+  .noti{display:flex;gap:9px;align-items:flex-start;text-align:left;margin:34px 8px 0;background:rgba(245,245,247,.95);color:#111;border-radius:18px;padding:11px 12px;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+  .noti .ap{flex:none;width:32px;height:32px;border-radius:8px;background:linear-gradient(180deg,#5FF777,#0BBC29);display:grid;place-items:center}
+  .noti .t{display:flex;justify-content:space-between;align-items:baseline}
+  .noti .t b{font-size:13px}.noti .t small{font-size:11px;color:#77777F}
+  .noti p{font-size:12.5px;line-height:1.3;margin-top:1px}
+  .ig{position:absolute;inset:44px 0 0;background:#000;padding:0 12px}
+  .ig-top{display:flex;gap:14px;font-size:13px;color:#fff;padding:6px 0 10px}.ig-top span{opacity:.5}
+  .ig-st{display:flex;gap:8px}
+  .ig-st i{flex:none;width:40px;height:40px;border-radius:50%;padding:2px;box-shadow:inset 0 0 0 4px #000}
+  .ig-post{margin-top:14px}
+  .ig-u{display:flex;align-items:center;gap:7px;font-size:11px;color:#fff}.ig-u i{width:22px;height:22px;border-radius:50%;background:#2a3a44}
+  .ig-img{margin:8px -12px 0;height:230px;background:linear-gradient(160deg,#284A55,#0F2A30 60%,#1B1B24)}
+  .fl-esc{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+  .fl-modal{position:absolute;left:22px;right:22px;top:150px;background:rgba(44,44,48,.95);border-radius:16px;text-align:center;color:#fff;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+  .fl-modal b{display:block;font-size:15px;padding-top:14px}
+  .fl-modal p{font-size:13px;line-height:1.35;color:#E6E6EA;padding:6px 14px 12px}
+  .fl-modal span{display:block;border-top:1px solid rgba(255,255,255,.16);padding:10px 0;font-size:14px;color:#0A84FF;font-weight:600}
+  .fl-pq{position:absolute;left:0;right:0;top:300px;text-align:center;font-size:10.5px;color:rgba(255,255,255,.5)}
+  .c-flash-v .home,.c-lig-v .home,.c-sms-v .home{background:#fff}
+  .v-alo{padding:22px 18px 16px;min-height:0}
+  .mac.mini{margin:0 auto;padding:0 6%;max-width:none;width:100%}
+  .mac.mini .tela img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
+  .mac.mini .tampa{padding:8px 8px 10px;border-radius:14px 14px 4px 4px}
+  .mac.mini .tampa::before{height:8px}
+  .mac.mini .corpo{height:12px;border-radius:2px 2px 14px 14px}
+</style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','967251204734964');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=967251204734964&ev=PageView&noscript=1" alt=""></noscript>
+<!-- Google tag (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CFK308W211"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CFK308W211');</script>
+<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zneo69mp8m");</script>
+<script>/* telefone: tira +55 ou 0 da frente antes de cortar em 11 dígitos; valida DDD + 9 + 8 dígitos */
+function normTel(v){var d=String(v||"").replace(/\D/g,"");if(d.length>11&&d.indexOf("55")===0)d=d.slice(2);if(d.length>11&&d.charAt(0)==="0")d=d.slice(1);return d.slice(0,11);}
+function telOk(d){return /^[1-9][1-9]9\d{8}$/.test(d);}</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <img src="assets/logo-ll.webp" alt="LigueLead" width="112" height="36">
+    <a class="link" href="#comecar">Falar com especialista</a>
+  </div>
+</header>
+
+<main>
+<!-- DOBRA 1: promessa -->
+<section class="hero">
+  <div class="wrap topo">
+    <div>
+      <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Infraestrutura de comunicação</span>
+      <h1>Venda no <b>automático,</b> com todos os canais em um só painel.</h1>
+      <p class="lead">A LigueLead fala com o seu lead no canal certo e na hora certa: do cadastro até a compra, em uma régua de comunicação que roda sozinha.</p>
+      <ul class="canais-mini" aria-label="Canais da LigueLead">
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i>Ligação na sua voz</li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></i>SMS</li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></i>SMS Flash</li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 13l5-4 4 3 3-2 6 4"/><path d="M8 20v-3h8v3"/></svg></i>RCS</li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12v1M15 12v1M9.5 16h5"/></svg></i>Ligação com IA</li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M10 6h4M11 18h2"/></svg></i>Número virtual</li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></i>Notificação push</li>
+      </ul>
+      <a class="btn" href="#comecar" data-cta="topo">Quero vender no automático</a>
+      <p class="sub">Um especialista da LigueLead monta a estratégia com você.</p>
+    </div>
+    <div class="regua" role="img" aria-label="Exemplo de régua de vendas: carrinho abandonado, ligação na sua voz, espera, SMS Flash e compra aprovada">
+      <div class="r-bar"><div><small>Flow</small><b>Régua de vendas</b></div><span class="tg">Ativo<i></i></span></div>
+      <div class="nos">
+        <div class="no ini"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 7H6"/></svg></span><div><small>Gatilho</small><b>Carrinho abandonado</b></div><em>Checkout</em></div>
+        <div class="no acao"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><small>Ação</small><b>Ligação na sua voz</b></div><em>✓ atendida</em></div>
+        <div class="no atraso"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><small>Espera</small><b>Esperar 30 minutos</b></div></div>
+        <div class="no cond"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a4 4 0 0 0 4 4h4a4 4 0 0 1 4 4v4M18 3v4M6 21v-4"/></svg></span><div><small>Condição</small><b>Comprou?</b></div><em>Não</em></div>
+        <div class="no acao"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><div><small>Ação</small><b>SMS Flash</b></div><em>✓ enviado</em></div>
+        <div class="no fim"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><small>Final</small><b>Compra aprovada</b></div></div>
+      </div>
+      <span class="selo-venda">Venda recuperada</span>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="fatos">
+      <div class="fato"><b>+150 mil</b><span>projetos apoiados pela LigueLead</span></div>
+      <div class="fato"><b>7 canais</b><span>no mesmo painel, com uma conta só</span></div>
+      <div class="fato"><b>+50 integrações</b><span>com checkouts, CRMs e automações</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- DOBRA 2: por que vários canais -->
+<section class="alt">
+  <div class="wrap">
+    <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Por que vários canais</span>
+    <h2>Cada momento do lead pede <b>um canal diferente.</b></h2>
+    <p class="sub-sec">O lead não vê tudo no mesmo lugar. Quem depende de um canal só fala com uma parte da base. Com a LigueLead você combina os canais e cobre a jornada inteira.</p>
+    <div class="jornada">
+      <div class="j-et"><div class="j-no"><span>1</span></div><div class="j-card"><small class="j-mom">No cadastro</small><h3>Chegou o lead</h3><p>O primeiro contato vem na hora, enquanto o interesse está quente.</p><div class="pv pv-lig"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i><div><b>Ligação recebida</b><small>Ouvindo o seu áudio</small></div><em class="eq"><u></u><u></u><u></u><u></u></em></div><div class="j-can"><span><i style="background:#5828CE"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i>Ligação na sua voz</span><span><i style="background:#2F6FEB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></i>SMS</span></div></div></div>
+      <div class="j-et"><div class="j-no"><span>2</span></div><div class="j-card"><small class="j-mom">Antes da oferta</small><h3>Aquecimento</h3><p>Lembrete da aula, do evento ou da oferta, com a sua marca e a sua voz.</p><div class="pv pv-rcs"><span class="mk">S</span><div><b>Sua Marca <em>✓</em></b><small>Aula ao vivo hoje, às 20h</small></div><span class="bt">Assistir</span></div><div class="j-can"><span><i style="background:#0B57D0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 13l5-4 4 3 3-2 6 4"/></svg></i>RCS</span><span><i style="background:#D6336C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></i>Notificação push</span><span><i style="background:#2F6FEB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></i>SMS</span></div></div></div>
+      <div class="j-et"><div class="j-no"><span>3</span></div><div class="j-card"><small class="j-mom">Na hora da compra</small><h3>Hora de comprar</h3><p>Abriu o carrinho, começou a live, a oferta vai acabar: a mensagem aparece na tela.</p><div class="pv pv-fl"><b>SMS Flash</b><small>Começou agora. Entre na live.</small><span>Descartar</span></div><div class="j-can"><span><i style="background:#E3A008"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></i>SMS Flash</span><span><i style="background:#5828CE"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i>Ligação na sua voz</span></div></div></div>
+      <div class="j-et"><div class="j-no"><span>4</span></div><div class="j-card"><small class="j-mom">Depois do checkout</small><h3>Recuperação</h3><p>Pix gerado, boleto em aberto ou carrinho abandonado: a LigueLead vai atrás.</p><div class="pv pv-ok"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><div><b>Venda recuperada</b><small>Pix pago depois do lembrete</small></div></div><div class="j-can"><span><i style="background:#5828CE"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i>Ligação na sua voz</span><span><i style="background:#E3A008"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></i>SMS Flash</span><span><i style="background:#0C9C80"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12v1M15 12v1M9.5 16h5"/></svg></i>Ligação com IA</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DOBRA 3: os canais, um por um -->
+<section id="canais">
+  <div class="wrap">
+    <div class="centro">
+      <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Os canais</span>
+      <h2>O que cada canal faz e <b>para que serve.</b></h2>
+      <p class="sub-sec">Você não precisa usar todos. Escolhe os que fazem sentido para o seu negócio e liga tudo na mesma régua.</p>
+    </div>
+    <div class="canais">
+
+      <article class="canal">
+        <div class="c-top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><small>O canal de maior impacto</small><h3>Ligação na sua voz</h3></div></div>
+        <p>O lead atende e ouve um áudio gravado por você. É a sua voz chegando no celular de cada pessoa da lista, ao mesmo tempo.</p>
+        <div class="c-linhas">
+          <div><b>Como funciona</b><span>Você grava o áudio no painel, sobe a lista e envia. O número que aparece tem o mesmo DDD do lead.</span></div>
+          <div><b>Por que usar</b><span>Você só paga a ligação atendida. Caixa postal é detectada e não gera cobrança.</span></div>
+          <div><b>Com interação</b><span>O lead digita uma tecla durante a ligação, por exemplo 1 para receber o link por SMS, e você sabe quem levantou a mão.</span></div>
+        </div>
+        <div class="viz tem-cel" aria-hidden="true"><div class="cel c-lig"><div class="fone"><div class="vidro c-lig-v"><div class="ilha"></div><div class="barra"><span>9:41</span><span>
+          <svg width="17" height="11" viewBox="0 0 17 11" fill="#fff"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.6" y="5" width="3" height="6" rx="1"/><rect x="9.2" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.8" y="0" width="3" height="11" rx="1"/></svg>
+          <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2a9.3 9.3 0 0 1 13 0M4 6.8a5.6 5.6 0 0 1 8 0"/><circle cx="8" cy="9.4" r=".9" fill="#fff" stroke="none"/></svg>
+          <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".6" y=".6" width="21" height="10.8" rx="3.2" stroke="#fff" opacity=".4"/><rect x="2.2" y="2.2" width="15" height="7.6" rx="1.8" fill="#fff"/><rect x="23" y="4" width="1.6" height="4" rx=".8" fill="#fff" opacity=".45"/></svg>
+        </span></div><div class="ch"><small>00:07</small><b>(19) 9****-****</b><div class="on"><i style="height:10px"></i><i style="height:22px"></i><i style="height:34px"></i><i style="height:16px"></i><i style="height:40px"></i><i style="height:28px"></i><i style="height:12px"></i><i style="height:30px"></i><i style="height:44px"></i><i style="height:20px"></i><i style="height:14px"></i><i style="height:36px"></i><i style="height:24px"></i><i style="height:10px"></i><i style="height:26px"></i></div><p>Ouvindo o seu áudio</p><div class="bts"><span><i></i>mudo</span><span><i></i>teclado</span><span><i></i>viva-voz</span></div><em><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></em></div><div class="home"></div></div></div></div></div>
+      </article>
+
+      <article class="canal">
+        <div class="c-top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span><div><small>Texto com link, por canal oficial</small><h3>SMS</h3></div></div>
+        <p>Mensagem de texto que chega na caixa de mensagens do celular, com link clicável e o nome da pessoa no texto.</p>
+        <div class="c-linhas">
+          <div><b>Como funciona</b><span>Enviado por canal oficial das operadoras, com status de entrega de cada mensagem em tempo real.</span></div>
+          <div><b>Por que usar</b><span>Funciona em qualquer celular, sem internet e sem aplicativo.</span></div>
+        </div>
+        <div class="viz tem-cel" aria-hidden="true"><div class="cel c-sms"><div class="fone"><div class="vidro c-sms-v"><div class="ilha"></div><div class="barra"><span>9:41</span><span>
+          <svg width="17" height="11" viewBox="0 0 17 11" fill="#fff"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.6" y="5" width="3" height="6" rx="1"/><rect x="9.2" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.8" y="0" width="3" height="11" rx="1"/></svg>
+          <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2a9.3 9.3 0 0 1 13 0M4 6.8a5.6 5.6 0 0 1 8 0"/><circle cx="8" cy="9.4" r=".9" fill="#fff" stroke="none"/></svg>
+          <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".6" y=".6" width="21" height="10.8" rx="3.2" stroke="#fff" opacity=".4"/><rect x="2.2" y="2.2" width="15" height="7.6" rx="1.8" fill="#fff"/><rect x="23" y="4" width="1.6" height="4" rx=".8" fill="#fff" opacity=".45"/></svg>
+        </span></div><div class="bloq"><div class="hora">9:41</div><div class="data">segunda-feira, 29 de dezembro</div><div class="noti"><span class="ap"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 3.5c-5 0-9 3.3-9 7.4 0 2.4 1.4 4.5 3.5 5.9-.2 1-.8 2.3-1.7 3.2 1.8-.1 3.5-.9 4.6-1.9.8.2 1.7.3 2.6.3 5 0 9-3.3 9-7.5s-4-7.4-9-7.4z" fill="#fff"/></svg></span><div><div class="t"><b>43879</b><small>agora</small></div><p>SUA MARCA: sua aula ao vivo comeca hoje, as 20h. Acesse: seulink.com/aula</p></div></div></div><div class="home"></div></div></div></div></div>
+      </article>
+
+      <article class="canal">
+        <div class="c-top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><div><small>A mensagem que toma a tela</small><h3>SMS Flash</h3></div></div>
+        <p>Aparece como um alerta na tela do celular, por cima do que a pessoa estiver fazendo. Ela só continua depois de fechar.</p>
+        <div class="c-linhas">
+          <div><b>Como funciona</b><span>Texto curto e direto, sem link. Se o celular não aceitar o Flash, a mensagem segue como SMS.</span></div>
+          <div><b>Por que usar</b><span>Para o aviso que não pode passar batido.</span></div>
+        </div>
+        <div class="viz tem-cel" aria-hidden="true"><div class="cel c-flash"><div class="fone"><div class="vidro c-flash-v"><div class="ilha"></div><div class="barra"><span>9:41</span><span>
+          <svg width="17" height="11" viewBox="0 0 17 11" fill="#fff"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.6" y="5" width="3" height="6" rx="1"/><rect x="9.2" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.8" y="0" width="3" height="11" rx="1"/></svg>
+          <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2a9.3 9.3 0 0 1 13 0M4 6.8a5.6 5.6 0 0 1 8 0"/><circle cx="8" cy="9.4" r=".9" fill="#fff" stroke="none"/></svg>
+          <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".6" y=".6" width="21" height="10.8" rx="3.2" stroke="#fff" opacity=".4"/><rect x="2.2" y="2.2" width="15" height="7.6" rx="1.8" fill="#fff"/><rect x="23" y="4" width="1.6" height="4" rx=".8" fill="#fff" opacity=".45"/></svg>
+        </span></div><div class="ig"><div class="ig-top"><b>Para você</b><span>Seguindo</span></div><div class="ig-st"><i style="background:conic-gradient(#F58529,#DD2A7B,#8134AF,#F58529)"></i><i style="background:conic-gradient(#FEDA75,#FA7E1E,#D62976,#FEDA75)"></i><i style="background:conic-gradient(#4F5BD5,#962FBF,#D62976,#4F5BD5)"></i><i style="background:conic-gradient(#F58529,#DD2A7B,#8134AF,#F58529)"></i><i style="background:conic-gradient(#FEDA75,#FA7E1E,#D62976,#FEDA75)"></i></div><div class="ig-post"><div class="ig-u"><i></i><b>lancamento.ao.vivo</b></div><div class="ig-img"></div></div></div><div class="fl-esc"></div><div class="fl-modal"><b>SMS Flash</b><p>LIGUELEAD: Comecou agora. Entre na live.</p><span>Descartar</span></div><div class="fl-pq">Por que recebi essa mensagem?</div><div class="home"></div></div></div></div></div>
+      </article>
+
+      <article class="canal">
+        <div class="c-top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 13l5-4 4 3 3-2 6 4"/><path d="M8 20v-3h8v3"/></svg></span><div><small>A mensagem com a cara da sua marca</small><h3>RCS</h3></div></div>
+        <p>Imagem, texto e botão no aplicativo de mensagens do celular, com o nome e o logo da sua empresa verificados.</p>
+        <div class="c-linhas">
+          <div><b>Como funciona</b><span>Card único ou carrossel de 2 a 6 cards, cada um com até 4 botões. Você vê envio, leitura e clique.</span></div>
+          <div><b>Por que usar</b><span>A pessoa vê quem enviou, entende a oferta pela imagem e age com um toque.</span></div>
+        </div>
+        <div class="viz tem-cel" aria-hidden="true"><div class="cel cel-rcs"><div class="fone"><div class="vidro msg">
+        <div class="ilha"></div>
+        <div class="gm-top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#444" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg><span class="lg"><img src="assets/rcs/logo-g4.webp" alt=""></span><div><b>G4 <svg width="15" height="15" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#0B57D0"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></b><small>Empresa verificada</small></div></div>
+        <div class="gm-corpo">
+          <span class="gm-data">Hoje · 12:03</span>
+          <div class="card-rcs g4"><img class="midia-img" src="assets/rcs/rcs-g4.webp" alt="Arte do G4 Gestão e Estratégia"><div class="tx"><b>A maior oportunidade do ano!</b><span>G4 Gestão e Estratégia com condições nunca vistas! Fale com um especialista e garanta a sua condição.</span></div><div class="bt"><span>Falar agora</span></div></div>
+          <span class="gm-lida">Lida às 12:04 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        </div>
+        <div class="gm-campo"><span>Mensagem RCS</span><i><svg width="16" height="16" viewBox="0 0 24 24" fill="#0B57D0"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></i></div>
+        <div class="home"></div>
+      </div</div></div>
+      </article>
+
+      <article class="canal">
+        <div class="c-top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12v1M15 12v1M9.5 16h5"/></svg></span><div><small>ALÔ, a ligação que conversa</small><h3>Ligação com IA</h3></div></div>
+        <p>Uma voz natural liga para o lead, conversa seguindo o roteiro que você escreve e entende o que a pessoa responde.</p>
+        <div class="c-linhas">
+          <div><b>Como funciona</b><span>Você sobe os contatos, cria o agente e lança a campanha. Cada ligação volta com gravação, transcrição e uma nota do lead.</span></div>
+          <div><b>Por que usar</b><span>Qualifica a lista antes do seu time comercial e passa adiante quem está pronto para comprar.</span></div>
+        </div>
+        <div class="viz v-alo" aria-hidden="true"><div class="mac mini"><div class="tampa"><div class="tela"><img src="assets/alo-painel.webp" alt="" loading="lazy"></div></div><div class="corpo"></div></div><p class="leg">Painel da ALÔ: ligações, sucesso e tempo médio</p></div>
+      </article>
+
+      <article class="canal">
+        <div class="c-top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M10 6h4M11 18h2"/></svg></span><div><small>Para ativar aplicativos e cadastros</small><h3>Número virtual</h3></div></div>
+        <p>Um número só seu, com o DDD que você escolher, para receber o código de ativação de aplicativos e plataformas.</p>
+        <div class="c-linhas">
+          <div><b>Como funciona</b><span>Você cadastra o número no aplicativo e o código de verificação chega direto no painel da LigueLead.</span></div>
+          <div><b>Por que usar</b><span>Sem chip físico e sem expor o seu número pessoal.</span></div>
+        </div>
+        <div class="viz tem-cel" aria-hidden="true"><div class="cel cel-nv"><div class="fone"><div class="vidro">
+        <div class="ilha"></div>
+        <div class="barra"><span>9:41</span><span>
+          <svg width="17" height="11" viewBox="0 0 17 11" fill="#0B0B0F"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.6" y="5" width="3" height="6" rx="1"/><rect x="9.2" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.8" y="0" width="3" height="11" rx="1"/></svg>
+          <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="#0B0B0F" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2a9.3 9.3 0 0 1 13 0M4 6.8a5.6 5.6 0 0 1 8 0"/><circle cx="8" cy="9.4" r=".9" fill="#0B0B0F" stroke="none"/></svg>
+          <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".6" y=".6" width="21" height="10.8" rx="3.2" stroke="#0B0B0F" opacity=".4"/><rect x="2.2" y="2.2" width="15" height="7.6" rx="1.8" fill="#0B0B0F"/><rect x="23" y="4" width="1.6" height="4" rx=".8" fill="#0B0B0F" opacity=".45"/></svg>
+        </span></div>
+        <div class="miolo">
+          <div class="app"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 9.5-4-1.2-7-5-7-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Verifique seu número</h3>
+          <p>Digite o código de 6 dígitos enviado para (19) 9••••-2840</p>
+          <div class="digitos"><span>4</span><span>8</span><span>2</span><span>9</span><span>1</span><span>3</span></div>
+          <div class="ok"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Número verificado</div>
+        </div>
+        <div class="teclado" aria-hidden="true"><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b><b class="v"></b><b>0</b><b class="v">⌫</b></div>
+        <div class="home"></div>
+      </div</div></div>
+      </article>
+
+      <article class="canal largo">
+        <div class="c-top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><div><small>Para quem já visitou o seu site</small><h3>Notificação push</h3></div></div>
+        <p>A notificação que aparece no navegador de quem visitou o seu site, mesmo com o site fechado. O visitante só clica em "Permitir".</p>
+        <div class="c-linhas">
+          <div><b>Como funciona</b><span>Você instala um script no seu site, os visitantes aceitam receber e você envia as campanhas pelo painel, com título, mensagem e link.</span></div>
+          <div><b>Por que usar</b><span>Traz de volta quem passou pelo site e foi embora, sem precisar do telefone da pessoa. O painel mostra inscritos, entregas e cliques.</span></div>
+        </div>
+        <div class="viz v-push" aria-hidden="true"><div class="nav"><span></span><span></span><span></span><i>seusite.com.br</i></div><div class="notif"><span class="fav">S</span><div><small>seusite.com.br · agora</small><b>A oferta que você viu termina hoje</b><span>Toque para garantir antes da meia-noite.</span></div></div></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- DOBRA 4: régua automática -->
+<section class="escuro">
+  <div class="wrap">
+    <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Régua automática</span>
+    <h2>Monte uma vez. <b>A régua roda sozinha.</b></h2>
+    <p class="sub-sec">No Flow você liga um gatilho (cadastro, Pix gerado, carrinho abandonado) a uma sequência de ligação, SMS e SMS Flash, com esperas e condições. Três réguas que os nossos clientes usam:</p>
+    <div class="flows">
+      <div class="flow">
+        <h3>Lead novo</h3><p>Responder enquanto o interesse está quente.</p>
+        <div class="passo-f g"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-3.8 3.9-6 7.5-6s6.7 2.2 7.5 6"/></svg></i>O lead se cadastrou</div>
+        <div class="passo-f a"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i>Ligação na sua voz, na hora</div>
+        <div class="passo-f a"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></i>SMS com o link de acesso</div>
+      </div>
+      <div class="flow">
+        <h3>Pix gerado e não pago</h3><p>Lembrar antes que a pessoa esqueça.</p>
+        <div class="passo-f g"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l4 4-4 4-4-4zM12 14l4 4-4 4-4-4zM2 12l4-4 4 4-4 4zM14 12l4-4 4 4-4 4z"/></svg></i>Pix gerado</div>
+        <div class="passo-f e"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>Esperar 30 minutos</div>
+        <div class="passo-f c"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a4 4 0 0 0 4 4h4a4 4 0 0 1 4 4v4M18 3v4M6 21v-4"/></svg></i>Pagou? Se não:</div>
+        <div class="passo-f a"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></i>SMS de lembrete</div>
+      </div>
+      <div class="flow">
+        <h3>Carrinho abandonado</h3><p>Ir atrás e recuperar a venda.</p>
+        <div class="passo-f g"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 7H6"/></svg></i>Carrinho abandonado</div>
+        <div class="passo-f a"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i>Ligação na sua voz</div>
+        <div class="passo-f a"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></i>SMS Flash</div>
+        <div class="passo-f v"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Compra aprovada</div>
+      </div>
+    </div>
+    <p class="nota-flow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/></svg>Os gatilhos chegam pela integração com o seu checkout ou CRM. Os outros canais você usa em envios pelo mesmo painel.</p>
+  </div>
+</section>
+
+<!-- DOBRA 5: integrações (mesmo bloco do site liguelead.com.br) -->
+<section>
+  <div class="wrap">
+    <div class="eco">
+      <div class="eco-copy">
+        <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Integrações</span>
+        <h3>Conecta com tudo que você <span>já usa.</span></h3>
+        <p>A LigueLead fica no centro da sua operação: recebe os leads das suas ferramentas em tempo real e dispara ligação, SMS e RCS no momento certo.</p>
+        <p class="eco-list"><b>Diversas plataformas já conectadas</b>, de checkout e CRM a automação e formulários. Não achou a sua? Conecta por webhook ou API.</p>
+      </div>
+      <img class="eco-img" src="assets/integracoes.webp" alt="LigueLead no centro, conectada a ActiveCampaign, Hotmart, ManyChat, Kiwify, Eduzz, Make, RD Station, HubSpot, Zapier, Payt, Monetizze, Pipedrive, n8n, Braip, WooCommerce, Perfect Pay e a qualquer sistema por webhook e API" width="1200" height="1000" loading="lazy">
+      <div class="eco-all" role="group" aria-label="Plataformas integradas: ABMEX, ActiveCampaign, B4you, Bitrix24, BlitzPay, Braip, Cakto, Cartpanda, Clint, Cometa Gaming, Converse Pay, Disrupty, Eduzz, EGT, Fasttrack, Flexy, Google Tag Manager, GreatPages, Greenn, Guru, Hotmart, Hubla, HubSpot, Kirvano, Kiwify, Kommo, Lastlink, Leads2b, Loop, LPQV, Luna Checkout, Make, ManyChat, Monetizze, n8n, NGX, Pagar.me, Paggue, Payt, Perfect Pay, Pipedrive, RD Station, Rifei, Smartico, SprintHub, Tally, Tema Pay, Ticto, TriboPay, Upfunnels, Vega Checkout, Voomp, Wix, WooCommerce, WordPress CF7, Yampi, Yever, Zapier">
+        <div class="eco-run a"><ul><li><img src="assets/integ/abmex.webp" alt="" width="34" height="34" decoding="async"><span>ABMEX</span></li><li><img src="assets/integ/activecampaign.webp" alt="" width="34" height="34" decoding="async"><span>ActiveCampaign</span></li><li><img src="assets/integ/b4you.webp" alt="" width="34" height="34" decoding="async"><span>B4you</span></li><li><img src="assets/integ/bitrix.webp" alt="" width="34" height="34" decoding="async"><span>Bitrix24</span></li><li><img src="assets/integ/blitzpay.webp" alt="" width="34" height="34" decoding="async"><span>BlitzPay</span></li><li><img src="assets/integ/braip.webp" alt="" width="34" height="34" decoding="async"><span>Braip</span></li><li><img src="assets/integ/cakto.webp" alt="" width="34" height="34" decoding="async"><span>Cakto</span></li><li><img src="assets/integ/cartpanda.webp" alt="" width="34" height="34" decoding="async"><span>Cartpanda</span></li><li><img src="assets/integ/clint.webp" alt="" width="34" height="34" decoding="async"><span>Clint</span></li><li><img src="assets/integ/cometagaming.webp" alt="" width="34" height="34" decoding="async"><span>Cometa Gaming</span></li><li><img src="assets/integ/conversepay.webp" alt="" width="34" height="34" decoding="async"><span>Converse Pay</span></li><li><img src="assets/integ/disrupty.webp" alt="" width="34" height="34" decoding="async"><span>Disrupty</span></li><li><img src="assets/integ/eduzz.webp" alt="" width="34" height="34" decoding="async"><span>Eduzz</span></li><li><img src="assets/integ/egt.webp" alt="" width="34" height="34" decoding="async"><span>EGT</span></li><li><img src="assets/integ/fasttrack.webp" alt="" width="34" height="34" decoding="async"><span>Fasttrack</span></li><li><img src="assets/integ/flexy.webp" alt="" width="34" height="34" decoding="async"><span>Flexy</span></li><li><img src="assets/integ/googletagmanager.webp" alt="" width="34" height="34" decoding="async"><span>Google Tag Manager</span></li><li><img src="assets/integ/greatpages.webp" alt="" width="34" height="34" decoding="async"><span>GreatPages</span></li><li><img src="assets/integ/greenn.webp" alt="" width="34" height="34" decoding="async"><span>Greenn</span></li><li><img src="assets/integ/guru.webp" alt="" width="34" height="34" decoding="async"><span>Guru</span></li><li><img src="assets/integ/hotmart.webp" alt="" width="34" height="34" decoding="async"><span>Hotmart</span></li><li><img src="assets/integ/hubla.webp" alt="" width="34" height="34" decoding="async"><span>Hubla</span></li><li><img src="assets/integ/hubspot.webp" alt="" width="34" height="34" decoding="async"><span>HubSpot</span></li><li><img src="assets/integ/kirvano.webp" alt="" width="34" height="34" decoding="async"><span>Kirvano</span></li><li><img src="assets/integ/kiwify.webp" alt="" width="34" height="34" decoding="async"><span>Kiwify</span></li><li><img src="assets/integ/kommo.webp" alt="" width="34" height="34" decoding="async"><span>Kommo</span></li><li><img src="assets/integ/lastlink.webp" alt="" width="34" height="34" decoding="async"><span>Lastlink</span></li><li><img src="assets/integ/leads2b.webp" alt="" width="34" height="34" decoding="async"><span>Leads2b</span></li><li><img src="assets/integ/loop.webp" alt="" width="34" height="34" decoding="async"><span>Loop</span></li><li aria-hidden="true"><img src="assets/integ/abmex.webp" alt="" width="34" height="34" decoding="async"><span>ABMEX</span></li><li aria-hidden="true"><img src="assets/integ/activecampaign.webp" alt="" width="34" height="34" decoding="async"><span>ActiveCampaign</span></li><li aria-hidden="true"><img src="assets/integ/b4you.webp" alt="" width="34" height="34" decoding="async"><span>B4you</span></li><li aria-hidden="true"><img src="assets/integ/bitrix.webp" alt="" width="34" height="34" decoding="async"><span>Bitrix24</span></li><li aria-hidden="true"><img src="assets/integ/blitzpay.webp" alt="" width="34" height="34" decoding="async"><span>BlitzPay</span></li><li aria-hidden="true"><img src="assets/integ/braip.webp" alt="" width="34" height="34" decoding="async"><span>Braip</span></li><li aria-hidden="true"><img src="assets/integ/cakto.webp" alt="" width="34" height="34" decoding="async"><span>Cakto</span></li><li aria-hidden="true"><img src="assets/integ/cartpanda.webp" alt="" width="34" height="34" decoding="async"><span>Cartpanda</span></li><li aria-hidden="true"><img src="assets/integ/clint.webp" alt="" width="34" height="34" decoding="async"><span>Clint</span></li><li aria-hidden="true"><img src="assets/integ/cometagaming.webp" alt="" width="34" height="34" decoding="async"><span>Cometa Gaming</span></li><li aria-hidden="true"><img src="assets/integ/conversepay.webp" alt="" width="34" height="34" decoding="async"><span>Converse Pay</span></li><li aria-hidden="true"><img src="assets/integ/disrupty.webp" alt="" width="34" height="34" decoding="async"><span>Disrupty</span></li><li aria-hidden="true"><img src="assets/integ/eduzz.webp" alt="" width="34" height="34" decoding="async"><span>Eduzz</span></li><li aria-hidden="true"><img src="assets/integ/egt.webp" alt="" width="34" height="34" decoding="async"><span>EGT</span></li><li aria-hidden="true"><img src="assets/integ/fasttrack.webp" alt="" width="34" height="34" decoding="async"><span>Fasttrack</span></li><li aria-hidden="true"><img src="assets/integ/flexy.webp" alt="" width="34" height="34" decoding="async"><span>Flexy</span></li><li aria-hidden="true"><img src="assets/integ/googletagmanager.webp" alt="" width="34" height="34" decoding="async"><span>Google Tag Manager</span></li><li aria-hidden="true"><img src="assets/integ/greatpages.webp" alt="" width="34" height="34" decoding="async"><span>GreatPages</span></li><li aria-hidden="true"><img src="assets/integ/greenn.webp" alt="" width="34" height="34" decoding="async"><span>Greenn</span></li><li aria-hidden="true"><img src="assets/integ/guru.webp" alt="" width="34" height="34" decoding="async"><span>Guru</span></li><li aria-hidden="true"><img src="assets/integ/hotmart.webp" alt="" width="34" height="34" decoding="async"><span>Hotmart</span></li><li aria-hidden="true"><img src="assets/integ/hubla.webp" alt="" width="34" height="34" decoding="async"><span>Hubla</span></li><li aria-hidden="true"><img src="assets/integ/hubspot.webp" alt="" width="34" height="34" decoding="async"><span>HubSpot</span></li><li aria-hidden="true"><img src="assets/integ/kirvano.webp" alt="" width="34" height="34" decoding="async"><span>Kirvano</span></li><li aria-hidden="true"><img src="assets/integ/kiwify.webp" alt="" width="34" height="34" decoding="async"><span>Kiwify</span></li><li aria-hidden="true"><img src="assets/integ/kommo.webp" alt="" width="34" height="34" decoding="async"><span>Kommo</span></li><li aria-hidden="true"><img src="assets/integ/lastlink.webp" alt="" width="34" height="34" decoding="async"><span>Lastlink</span></li><li aria-hidden="true"><img src="assets/integ/leads2b.webp" alt="" width="34" height="34" decoding="async"><span>Leads2b</span></li><li aria-hidden="true"><img src="assets/integ/loop.webp" alt="" width="34" height="34" decoding="async"><span>Loop</span></li></ul></div>
+        <div class="eco-run b"><ul><li><img src="assets/integ/lpqv.webp" alt="" width="34" height="34" decoding="async"><span>LPQV</span></li><li><img src="assets/integ/lunacheckout.webp" alt="" width="34" height="34" decoding="async"><span>Luna Checkout</span></li><li><img src="assets/integ/make.webp" alt="" width="34" height="34" decoding="async"><span>Make</span></li><li><img src="assets/integ/manychat.webp" alt="" width="34" height="34" decoding="async"><span>ManyChat</span></li><li><img src="assets/integ/monetizze.webp" alt="" width="34" height="34" decoding="async"><span>Monetizze</span></li><li><img src="assets/integ/n8n.webp" alt="" width="34" height="34" decoding="async"><span>n8n</span></li><li><img src="assets/integ/ngx.webp" alt="" width="34" height="34" decoding="async"><span>NGX</span></li><li><img src="assets/integ/pagarme.webp" alt="" width="34" height="34" decoding="async"><span>Pagar.me</span></li><li><img src="assets/integ/paggue.webp" alt="" width="34" height="34" decoding="async"><span>Paggue</span></li><li><img src="assets/integ/payt.webp" alt="" width="34" height="34" decoding="async"><span>Payt</span></li><li><img src="assets/integ/perfectpay.webp" alt="" width="34" height="34" decoding="async"><span>Perfect Pay</span></li><li><img src="assets/integ/pipedrive.webp" alt="" width="34" height="34" decoding="async"><span>Pipedrive</span></li><li><img src="assets/integ/rdstation.webp" alt="" width="34" height="34" decoding="async"><span>RD Station</span></li><li><img src="assets/integ/rifei.webp" alt="" width="34" height="34" decoding="async"><span>Rifei</span></li><li><img src="assets/integ/smartico.webp" alt="" width="34" height="34" decoding="async"><span>Smartico</span></li><li><img src="assets/integ/sprinthub.webp" alt="" width="34" height="34" decoding="async"><span>SprintHub</span></li><li><img src="assets/integ/tallyso.webp" alt="" width="34" height="34" decoding="async"><span>Tally</span></li><li><img src="assets/integ/temapay.webp" alt="" width="34" height="34" decoding="async"><span>Tema Pay</span></li><li><img src="assets/integ/ticto.webp" alt="" width="34" height="34" decoding="async"><span>Ticto</span></li><li><img src="assets/integ/tribopay.webp" alt="" width="34" height="34" decoding="async"><span>TriboPay</span></li><li><img src="assets/integ/upfunnels.webp" alt="" width="34" height="34" decoding="async"><span>Upfunnels</span></li><li><img src="assets/integ/vegacheckout.webp" alt="" width="34" height="34" decoding="async"><span>Vega Checkout</span></li><li><img src="assets/integ/voomp.webp" alt="" width="34" height="34" decoding="async"><span>Voomp</span></li><li><img src="assets/integ/wix.webp" alt="" width="34" height="34" decoding="async"><span>Wix</span></li><li><img src="assets/integ/woocommerce.webp" alt="" width="34" height="34" decoding="async"><span>WooCommerce</span></li><li><img src="assets/integ/wordpresscf7.webp" alt="" width="34" height="34" decoding="async"><span>WordPress CF7</span></li><li><img src="assets/integ/yampi.webp" alt="" width="34" height="34" decoding="async"><span>Yampi</span></li><li><img src="assets/integ/yever.webp" alt="" width="34" height="34" decoding="async"><span>Yever</span></li><li><img src="assets/integ/zapier.webp" alt="" width="34" height="34" decoding="async"><span>Zapier</span></li><li aria-hidden="true"><img src="assets/integ/lpqv.webp" alt="" width="34" height="34" decoding="async"><span>LPQV</span></li><li aria-hidden="true"><img src="assets/integ/lunacheckout.webp" alt="" width="34" height="34" decoding="async"><span>Luna Checkout</span></li><li aria-hidden="true"><img src="assets/integ/make.webp" alt="" width="34" height="34" decoding="async"><span>Make</span></li><li aria-hidden="true"><img src="assets/integ/manychat.webp" alt="" width="34" height="34" decoding="async"><span>ManyChat</span></li><li aria-hidden="true"><img src="assets/integ/monetizze.webp" alt="" width="34" height="34" decoding="async"><span>Monetizze</span></li><li aria-hidden="true"><img src="assets/integ/n8n.webp" alt="" width="34" height="34" decoding="async"><span>n8n</span></li><li aria-hidden="true"><img src="assets/integ/ngx.webp" alt="" width="34" height="34" decoding="async"><span>NGX</span></li><li aria-hidden="true"><img src="assets/integ/pagarme.webp" alt="" width="34" height="34" decoding="async"><span>Pagar.me</span></li><li aria-hidden="true"><img src="assets/integ/paggue.webp" alt="" width="34" height="34" decoding="async"><span>Paggue</span></li><li aria-hidden="true"><img src="assets/integ/payt.webp" alt="" width="34" height="34" decoding="async"><span>Payt</span></li><li aria-hidden="true"><img src="assets/integ/perfectpay.webp" alt="" width="34" height="34" decoding="async"><span>Perfect Pay</span></li><li aria-hidden="true"><img src="assets/integ/pipedrive.webp" alt="" width="34" height="34" decoding="async"><span>Pipedrive</span></li><li aria-hidden="true"><img src="assets/integ/rdstation.webp" alt="" width="34" height="34" decoding="async"><span>RD Station</span></li><li aria-hidden="true"><img src="assets/integ/rifei.webp" alt="" width="34" height="34" decoding="async"><span>Rifei</span></li><li aria-hidden="true"><img src="assets/integ/smartico.webp" alt="" width="34" height="34" decoding="async"><span>Smartico</span></li><li aria-hidden="true"><img src="assets/integ/sprinthub.webp" alt="" width="34" height="34" decoding="async"><span>SprintHub</span></li><li aria-hidden="true"><img src="assets/integ/tallyso.webp" alt="" width="34" height="34" decoding="async"><span>Tally</span></li><li aria-hidden="true"><img src="assets/integ/temapay.webp" alt="" width="34" height="34" decoding="async"><span>Tema Pay</span></li><li aria-hidden="true"><img src="assets/integ/ticto.webp" alt="" width="34" height="34" decoding="async"><span>Ticto</span></li><li aria-hidden="true"><img src="assets/integ/tribopay.webp" alt="" width="34" height="34" decoding="async"><span>TriboPay</span></li><li aria-hidden="true"><img src="assets/integ/upfunnels.webp" alt="" width="34" height="34" decoding="async"><span>Upfunnels</span></li><li aria-hidden="true"><img src="assets/integ/vegacheckout.webp" alt="" width="34" height="34" decoding="async"><span>Vega Checkout</span></li><li aria-hidden="true"><img src="assets/integ/voomp.webp" alt="" width="34" height="34" decoding="async"><span>Voomp</span></li><li aria-hidden="true"><img src="assets/integ/wix.webp" alt="" width="34" height="34" decoding="async"><span>Wix</span></li><li aria-hidden="true"><img src="assets/integ/woocommerce.webp" alt="" width="34" height="34" decoding="async"><span>WooCommerce</span></li><li aria-hidden="true"><img src="assets/integ/wordpresscf7.webp" alt="" width="34" height="34" decoding="async"><span>WordPress CF7</span></li><li aria-hidden="true"><img src="assets/integ/yampi.webp" alt="" width="34" height="34" decoding="async"><span>Yampi</span></li><li aria-hidden="true"><img src="assets/integ/yever.webp" alt="" width="34" height="34" decoding="async"><span>Yever</span></li><li aria-hidden="true"><img src="assets/integ/zapier.webp" alt="" width="34" height="34" decoding="async"><span>Zapier</span></li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOBRA 6: mercados -->
+<section class="alt">
+  <div class="wrap">
+    <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Para qualquer mercado</span>
+    <h2>Estratégias validadas <b>para o seu tipo de operação.</b></h2>
+    <div class="mercados">
+      <div class="mercado"><b>Lançamento</b><span>Comparecimento na aula ao vivo e abertura de carrinho.</span></div>
+      <div class="mercado"><b>Perpétuo</b><span>Comunicação automática do cadastro até a compra.</span></div>
+      <div class="mercado"><b>Direct Response</b><span>Pix, boleto e carrinho recuperados no automático.</span></div>
+      <div class="mercado"><b>High ticket</b><span>Lead qualificado antes de chegar no seu time.</span></div>
+      <div class="mercado"><b>Cobrança</b><span>Lembrete de vencimento e negociação em escala.</span></div>
+      <div class="mercado"><b>E-commerce</b><span>Carrinho abandonado e oferta com imagem e botão.</span></div>
+      <div class="mercado"><b>Eventos</b><span>Confirmação de presença e aviso do dia.</span></div>
+      <div class="mercado"><b>Agências</b><span>Todos os clientes atendidos pelo mesmo painel.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUEM USA (mesmo padrão do site liguelead.com.br) -->
+<section class="quem-usa">
+  <div class="wrap centro">
+    <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Quem usa</span>
+    <h2>Feito para quem <b>não pode falhar.</b></h2>
+    <div class="experts-row"><div class="experts-track"><div class="xp"><img src="assets/experts/thiago-nigro.png" alt="Thiago Nigro" width="72" height="72" decoding="async" loading="lazy"><span>Thiago Nigro</span></div><div class="xp emp"><span class="lg" style="background:#ff001b"><img src="assets/empresas/e-01.webp" alt="iFood" decoding="async" loading="lazy"></span><span>iFood</span></div><div class="xp"><img src="assets/experts/erico-rocha.png" alt="Erico Rocha" width="72" height="72" decoding="async" loading="lazy"><span>Erico Rocha</span></div><div class="xp emp"><span class="lg" style="background:#ffffff"><img src="assets/empresas/e-02.webp" alt="Locaweb" decoding="async" loading="lazy"></span><span>Locaweb</span></div><div class="xp"><img src="assets/experts/felipe-neto.png" alt="Felipe Neto" width="72" height="72" decoding="async" loading="lazy"><span>Felipe Neto</span></div><div class="xp emp"><span class="lg" style="background:#710009"><img src="assets/empresas/e-03.webp" alt="V4 Company" decoding="async" loading="lazy"></span><span>V4 Company</span></div><div class="xp"><img src="assets/experts/bianca-andrade.png" alt="Bianca Andrade" width="72" height="72" decoding="async" loading="lazy"><span>Bianca Andrade</span></div><div class="xp emp"><span class="lg" style="background:#007f92"><img src="assets/empresas/e-04.webp" alt="Bold" decoding="async" loading="lazy"></span><span>Bold</span></div><div class="xp"><img src="assets/experts/filippe-holzer.png" alt="Filippe Holzer" width="72" height="72" decoding="async" loading="lazy"><span>Filippe Holzer</span></div><div class="xp emp"><span class="lg" style="background:#8729ff"><img src="assets/empresas/e-05.webp" alt="Cogna" decoding="async" loading="lazy"></span><span>Cogna</span></div><div class="xp"><img src="assets/experts/duda-vieira.png" alt="Duda Vieira" width="72" height="72" decoding="async" loading="lazy"><span>Duda Vieira</span></div><div class="xp emp"><span class="lg" style="background:#fe4e1a"><img src="assets/empresas/e-06.webp" alt="Anhanguera" decoding="async" loading="lazy"></span><span>Anhanguera</span></div><div class="xp"><img src="assets/experts/cris-franklin.png" alt="Cris Franklin" width="72" height="72" decoding="async" loading="lazy"><span>Cris Franklin</span></div><div class="xp emp"><span class="lg" style="background:#ffffff"><img src="assets/empresas/e-08.webp" alt="G4 Educação" decoding="async" loading="lazy"></span><span>G4 Educação</span></div><div class="xp"><img src="assets/experts/pablo-marcal.png" alt="Pablo Marçal" width="72" height="72" decoding="async" loading="lazy"><span>Pablo Marçal</span></div><div class="xp emp"><span class="lg" style="background:#82297d"><img src="assets/empresas/e-09.webp" alt="Sólides" decoding="async" loading="lazy"></span><span>Sólides</span></div><div class="xp"><img src="assets/experts/daniel-penin.png" alt="Daniel Penin" width="72" height="72" decoding="async" loading="lazy"><span>Daniel Penin</span></div><div class="xp emp"><span class="lg" style="background:#ffffff"><img src="assets/empresas/e-11.webp" alt="Exame" decoding="async" loading="lazy"></span><span>Exame</span></div><div class="xp"><img src="assets/experts/thiago-panda.png" alt="Thiago Panda" width="72" height="72" decoding="async" loading="lazy"><span>Thiago Panda</span></div><div class="xp emp"><span class="lg" style="background:#861f1f"><img src="assets/empresas/e-12.webp" alt="Febracis" decoding="async" loading="lazy"></span><span>Febracis</span></div><div class="xp"><img src="assets/experts/marcos-marques.png" alt="Marcos Marques" width="72" height="72" decoding="async" loading="lazy"><span>Marcos Marques</span></div><div class="xp emp"><span class="lg" style="background:#ffffff"><img src="assets/empresas/e-13.webp" alt="Espaçolaser" decoding="async" loading="lazy"></span><span>Espaçolaser</span></div><div class="xp"><img src="assets/experts/henrique-marinho.png" alt="Henrique Marinho" width="72" height="72" decoding="async" loading="lazy"><span>Henrique Marinho</span></div><div class="xp emp"><span class="lg" style="background:#7c77da"><img src="assets/empresas/e-15.webp" alt="Fluency Academy" decoding="async" loading="lazy"></span><span>Fluency Academy</span></div><div class="xp"><img src="assets/experts/cadu-neiva.png" alt="Cadu Neiva" width="72" height="72" decoding="async" loading="lazy"><span>Cadu Neiva</span></div><div class="xp emp"><span class="lg" style="background:#3e3e3e"><img src="assets/empresas/e-17.webp" alt="VTurb" decoding="async" loading="lazy"></span><span>VTurb</span></div><div class="xp"><img src="assets/experts/wendell-carvalho.png" alt="Wendell Carvalho" width="72" height="72" decoding="async" loading="lazy"><span>Wendell Carvalho</span></div><div class="xp emp"><span class="lg" style="background:#030303"><img src="assets/empresas/e-18.webp" alt="Finclass" decoding="async" loading="lazy"></span><span>Finclass</span></div><div class="xp" aria-hidden="true"><img src="assets/experts/thiago-nigro.png" alt="" width="72" height="72" decoding="async" loading="lazy"><span>Thiago Nigro</span></div><div class="xp emp" aria-hidden="true"><span class="lg" style="background:#ff001b"><img src="assets/empresas/e-01.webp" alt="" decoding="async" loading="lazy"></span><span>iFood</span></div><div class="xp" aria-hidden="true"><img src="assets/experts/erico-rocha.png" alt="" width="72" height="72" decoding="async" loading="lazy"><span>Erico Rocha</span></div><div class="xp emp" aria-hidden="true"><span class="lg" style="background:#ffffff"><img src="assets/empresas/e-02.webp" alt="" decoding="async" loading="lazy"></span><span>Locaweb</span></div><div class="xp" aria-hidden="true"><img src="assets/experts/felipe-neto.png" alt="" width="72" height="72" decoding="async" loading="lazy"><span>Felipe Neto</span></div><div class="xp emp" aria-hidden="true"><span class="lg" style="background:#710009"><img src="assets/empresas/e-03.webp" alt="" decoding="async" loading="lazy"></span><span>V4 Company</span></div><div class="xp" aria-hidden="true"><img src="assets/experts/bianca-andrade.png" alt="" width="72" height="72" decoding="async" loading="lazy"><span>Bianca Andrade</span></div><div class="xp emp" aria-hidden="true"><span class="lg" style="background:#007f92"><img src="assets/empresas/e-04.webp" alt="" decoding="async" loading="lazy"></span><span>Bold</span></div><div class="xp" aria-hidden="true"><img src="assets/experts/filippe-holzer.png" alt="" width="72" height="72" decoding="async" loading="lazy"><span>Filippe Holzer</span></div><div class="xp emp" aria-hidden="true"><span class="lg" style="background:#8729ff"><img src="assets/empresas/e-05.webp" alt="" decoding="async" loading="lazy"></span><span>Cogna</span></div><div class="xp" aria-hidden="true"><img src="assets/experts/duda-vieira.png" alt="" width="72" height="72" decoding="async" loading="lazy"><span>Duda Vieira</span></div><div class="xp emp" aria-hidden="true"><span class="lg" style="background:#fe4e1a"><img src="assets/empresas/e-06.webp" alt="" decoding="async" loading="lazy"></span><span>Anhanguera</span></div><div class="xp" aria-hidden="true"><img src="assets/experts/cris-franklin.png" alt="" width="72" height="72" decoding="async" loading="lazy"><span>Cris Franklin</span></div><div class="xp emp" aria-hidden="true"><span class="lg" style="background:#ffffff"><img src="assets/empresas/e-08.webp" alt="" decoding="async" loading="lazy"></span><span>G4 Educação</span></div><div class="xp" aria-hidden="true"><img src="assets/experts/pablo-marcal.png" alt="" width="72" height="72" decoding="async" loading="lazy"><span>Pablo Marçal</span></div><div class="xp emp" aria-hidden="true"><span class="lg" style="background:#82297d"><img src="assets/empresas/e-09.webp" alt="" decoding="async" loading="lazy"></span><span>Sólides</span></div><div class="xp" aria-hidden="true"><img src="assets/experts/daniel-penin.png" alt="" width="72" height="72" decoding="async" loading="lazy"><span>Daniel Penin</span></div><div class="xp emp" aria-hidden="true"><span class="lg" style="background:#ffffff"><img src="assets/empresas/e-11.webp" alt="" decoding="async" loading="lazy"></span><span>Exame</span></div><div class="xp" aria-hidden="true"><img src="assets/experts/thiago-panda.png" alt="" width="72" height="72" decoding="async" loading="lazy"><span>Thiago Panda</span></div><div class="xp emp" aria-hidden="true"><span class="lg" style="background:#861f1f"><img src="assets/empresas/e-12.webp" alt="" decoding="async" loading="lazy"></span><span>Febracis</span></div><div class="xp" aria-hidden="true"><img src="assets/experts/marcos-marques.png" alt="" width="72" height="72" decoding="async" loading="lazy"><span>Marcos Marques</span></div><div class="xp emp" aria-hidden="true"><span class="lg" style="background:#ffffff"><img src="assets/empresas/e-13.webp" alt="" decoding="async" loading="lazy"></span><span>Espaçolaser</span></div><div class="xp" aria-hidden="true"><img src="assets/experts/henrique-marinho.png" alt="" width="72" height="72" decoding="async" loading="lazy"><span>Henrique Marinho</span></div><div class="xp emp" aria-hidden="true"><span class="lg" style="background:#7c77da"><img src="assets/empresas/e-15.webp" alt="" decoding="async" loading="lazy"></span><span>Fluency Academy</span></div><div class="xp" aria-hidden="true"><img src="assets/experts/cadu-neiva.png" alt="" width="72" height="72" decoding="async" loading="lazy"><span>Cadu Neiva</span></div><div class="xp emp" aria-hidden="true"><span class="lg" style="background:#3e3e3e"><img src="assets/empresas/e-17.webp" alt="" decoding="async" loading="lazy"></span><span>VTurb</span></div><div class="xp" aria-hidden="true"><img src="assets/experts/wendell-carvalho.png" alt="" width="72" height="72" decoding="async" loading="lazy"><span>Wendell Carvalho</span></div><div class="xp emp" aria-hidden="true"><span class="lg" style="background:#030303"><img src="assets/empresas/e-18.webp" alt="" decoding="async" loading="lazy"></span><span>Finclass</span></div></div></div>
+    <p class="experts-foot">+25 mil clientes ativos em todos os nichos do mercado.</p>
+  </div>
+</section>
+
+<!-- DOBRA 7: cadastro -->
+<section id="comecar" class="alt">
+  <div class="wrap">
+    <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Comece agora</span>
+    <h2>Fale com um especialista e <b>monte a sua régua.</b></h2>
+    <div class="compra">
+      <div class="depois">
+        <h3>O que acontece depois do cadastro</h3>
+        <p>Responda quatro perguntas rápidas. Elas mostram para o especialista como é a sua operação.</p>
+        <ol>
+          <li><div><b>Um especialista chama você no WhatsApp</b><span>Quem fala com você entende de lançamento, perpétuo e recuperação de vendas.</span></div></li>
+          <li><div><b>Vocês olham a sua operação juntos</b><span>Onde o lead chega, onde ele para e onde a venda escapa.</span></div></li>
+          <li><div><b>Você sai com os canais e a régua certos</b><span>A combinação que faz sentido para o seu negócio, pronta para ligar no painel.</span></div></li>
+        </ol>
+      </div>
+      <form id="form" novalidate>
+        <div id="quiz" aria-live="polite"></div>
+        <div id="aviso" role="alert"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- DOBRA 8: dúvidas -->
+<section>
+  <div class="wrap">
+    <div class="centro"><span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Dúvidas</span><h2>Antes de <b>começar.</b></h2></div>
+    <div class="faq">
+      <details><summary>Preciso usar todos os canais?</summary><p>Não. Você usa os canais que fazem sentido para o seu negócio. O especialista ajuda a escolher a combinação certa.</p></details>
+      <details><summary>Tudo fica no mesmo painel?</summary><p>Sim. Ligação, SMS, SMS Flash, RCS, número virtual e notificação push ficam na sua conta da LigueLead. A ligação com IA roda na ALÔ, a plataforma de voz com IA da LigueLead.</p></details>
+      <details><summary>Preciso de programador?</summary><p>Não. Os envios e as réguas são montados pelo painel, no Flow. O nosso time ajuda a conectar o seu checkout ou CRM.</p></details>
+      <details><summary>A pessoa precisa baixar algum aplicativo?</summary><p>Não. Ligação, SMS, SMS Flash e RCS chegam no celular como chegam hoje. A notificação push chega pelo navegador.</p></details>
+      <details><summary>Como funciona a cobrança?</summary><p>Ligação, SMS e SMS Flash usam créditos, e a ligação só é cobrada quando é atendida. Número virtual e notificação push têm planos próprios. O especialista mostra o que se encaixa no seu volume.</p></details>
+    </div>
+    <div class="fecho">
+      <a class="btn" href="#comecar" data-cta="fim">Quero vender no automático</a>
+      <p class="sub">Um especialista da LigueLead monta a estratégia com você.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><nav class="foot-links" aria-label="Documentos legais"><a href="https://liguelead.com.br/termos-de-uso/" target="_blank" rel="noopener">Termos de Uso</a><a href="https://liguelead.com.br/politica-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a></nav><p class="foot-meta">© 2026 LigueLead · CNPJ 40.288.544/0001-15</p><p class="foot-aviso">Este site não faz parte do site do Facebook ou da Meta Platforms, Inc. Além disso, este site não é endossado pelo Facebook ou pela Meta de nenhuma maneira. Facebook e Instagram são marcas registradas da Meta Platforms, Inc.</p></div></footer>
+
+<script>
+/* ===== CONFIGURAÇÃO (pendente de confirmação) =====
+   CHECKOUT: link de cadastro ou pagamento. Enquanto estiver vazio, o formulário só mostra um aviso.
+   CRM_ENDPOINT: para onde o formulário envia o lead antes de seguir. Vazio = não envia. */
+/* CRM_ENDPOINT: criar no CRM o formulário "fase1-dezembro" (ver dezembro-entregas/decisoes/INTEGRACAO-CRM-FASE1.md) e colar aqui: https://crm.thamerromero.com/api/v1/public/forms/fase1-dezembro/submit */
+var CRM_ENDPOINT = "https://crm.thamerromero.com/api/v1/public/forms/fase1-dezembro/submit";
+(function(){
+  /* ===== Quiz no padrão da Black November: as perguntas primeiro (1 toque cada), o contato no fim ===== */
+  var PRODUTO = 'geral', BOTAO = 'Quero falar com um especialista', TITULO = 'Falta pouco para a sua régua no automático';
+  /* valores exatos que o CRM usa nos campos da Black (vende_pela_internet, area_atuacao, volume_leads, dor) */
+  var CRM_VENDE={"Sim":"Sim","Ainda Não":"Ainda não","Não":"Não vendo","Outro":"Ainda não"};
+  var CRM_VOLUME={};
+  var CRM_AREA={"Infoproduto":"Infoproduto","Agencia de Marketing":"Agência de Marketing","E-Commerce":"E-commerce","Produto fisico":"Produto físico","Software/Plataforma":"Software / Plataforma","Varejo":"Varejo","Serviços":"Serviços","Igaming":"iGaming","Politica":"Política / Governo / Licitações","Outros":"Outros"};
+  var CRM_DOR={"Comparecimento":"Comparecimento nas lives","Recuperação de vendas":"Recuperação de vendas","Prospecção":"Prospecção / reativar base","Outros":"Outro objetivo"};
+  /* ICP: quem a campanha quer achar. Marca o evento LeadICP no pixel. */
+  var AREAS_ICP=["Infoproduto","Agencia de Marketing","E-Commerce"];
+/* ramo de atuação quando a área é Outros */
+  function semAcento(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
+  var RAMO_VAGO=["outro","outros","outra","outras","nada","nenhum","nenhuma","nao sei","sei la","nao tenho","nao","sim","teste","test","testando","qualquer","qualquer coisa","qualquer um","diversos","diversas","varios","varias","geral","tudo","todos","empresa","minha empresa","negocio","meu negocio","trabalho","comercio","vendas","venda","servico","servicos","ok","asdf","qwerty","abc","abcd","xxx","na","n/a","nd","-","..."];
+  function ramoOk(t){
+    var s=semAcento(t).replace(/\s+/g,' ').trim();
+    var letras=(s.match(/[a-z]/g)||[]).length;
+    if(letras<4)return false;
+    if(!/[aeiouy]/.test(s))return false;
+    if(/(.)\1\1/.test(s.replace(/\s/g,'')))return false;
+    if(/[bcdfghjklmnpqrstvwxz]{5,}/.test(s))return false;
+    if(((s.match(/[aeiouy]/g)||[]).length/letras)<0.25)return false;
+    if(/qwe|wer|ert|asd|sdf|dfg|fgh|ghj|hjk|jkl|zxc|xcv|cvb|vbn|bnm|poi|lkj|mnb/.test(s.replace(/\s/g,'')))return false;
+    if(RAMO_VAGO.indexOf(s.replace(/[.!?,;:]+$/,''))>-1)return false;
+    return true;
+  }
+  var RAMO_ERRO='Conte qual é o seu negócio, por exemplo: clínica odontológica, escola de idiomas, imobiliária.';
+  var PERGUNTAS=[
+    {k:"vende",q:"Você já vende pela internet?",h:"Escolha a opção que melhor descreve hoje.",o:[["Sim","Sim, já vendo na internet"],["Ainda Não","Já vendo, mas não na internet"],["Não","Ainda não vendo"],["Outro","Outro"]]},
+    {k:"area",q:"Qual é a sua área de atuação?",h:"O segmento principal do seu negócio.",o:[["Infoproduto","Infoproduto"],["Agencia de Marketing","Agência de Marketing"],["E-Commerce","E-commerce"],["Produto fisico","Produto físico"],["Software/Plataforma","Software / Plataforma"],["Varejo","Varejo"],["Serviços","Serviços"],["Politica","Política / Governo / Licitações"],["Outros","Outros"]]},
+    {k:"volume",q:"Quantos leads você capta por campanha?",h:"Pense na média de leads de um lançamento ou campanha sua.",o:[["Menos de 1k","Menos de 1 mil"],["1k a 3k","De 1 mil a 3 mil"],["3k a 5k","De 3 mil a 5 mil"],["5k a 15k","De 5 mil a 15 mil"],["15k a 50k","De 15 mil a 50 mil"],["50k a 100k","De 50 mil a 100 mil"]]},
+    {k:"dor",q:"O que você mais precisa resolver hoje?",h:"Onde está o maior gargalo hoje.",o:[["Comparecimento","Comparecimento nas lives"],["Recuperação de vendas","Recuperação de vendas"],["Prospecção","Prospecção / reativar base"],["Outros","Outro objetivo"]]}
+  ];
+  
+  var SETA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+  var VOLTA='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>';
+  var CONTATO=PERGUNTAS.length, passo=0, resp={}, contato={}, enviando=false;
+  var form=document.getElementById('form'), quiz=document.getElementById('quiz'), aviso=document.getElementById('aviso');
+  
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function mascara(v){var d=normTel(v);if(!d)return'';if(d.length<3)return'('+d;if(d.length<7)return'('+d.slice(0,2)+') '+d.slice(2);if(d.length<11)return'('+d.slice(0,2)+') '+d.slice(2,6)+'-'+d.slice(6);return'('+d.slice(0,2)+') '+d.slice(2,7)+'-'+d.slice(7);}
+  function topo(){
+    var rot=passo===CONTATO?'Último passo':'Pergunta '+(passo+1)+' de '+PERGUNTAS.length;
+    return '<div class="qtopo"><span>'+rot+'</span></div><div class="qbarra"><i style="width:'+Math.round((passo+1)/(PERGUNTAS.length+1)*100)+'%"></i></div>';
+  }
+  function mostra(){
+    aviso.textContent='';
+    var h=topo();
+    if(passo===CONTATO){
+      h+='<h3>'+TITULO+'</h3><p style="color:var(--muted);font-size:15px">Preencha e um especialista da LigueLead fala com você no WhatsApp.</p>'+
+        '<label for="nome">Nome</label><input id="nome" name="nome" type="text" autocomplete="name" required>'+
+        '<label for="whats">WhatsApp</label><input id="whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" required>'+
+        '<label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required>'+
+        '<div aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;height:0;overflow:hidden"><label>Não preencha este campo<input id="qHp" type="text" tabindex="-1" autocomplete="off"></label></div>'+
+        '<label class="qaceite"><input id="qAceite" type="checkbox"><span>Concordo em receber o contato da LigueLead e com o tratamento dos meus dados conforme a <a href="https://liguelead.com.br/politica-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>'+
+        '<button class="btn" type="submit">'+BOTAO+'</button><div class="qseg">Seus dados não são compartilhados com ninguém.</div>'+
+        '<button type="button" class="qvolta" id="qVolta">'+VOLTA+'Voltar</button>';
+      quiz.innerHTML=h;
+      var w=document.getElementById('whats');
+      w.addEventListener('input',function(){w.value=mascara(w.value);});
+      if(contato.nome)document.getElementById('nome').value=contato.nome;
+      if(contato.wpp)w.value=contato.wpp;
+      if(contato.email)document.getElementById('email').value=contato.email;
+    } else {
+      var P=PERGUNTAS[passo];
+      h+='<div class="qperg">'+P.q+'</div><div class="qdica">'+P.h+'</div><div class="qopts">';
+      P.o.forEach(function(o){h+='<button type="button" class="qopt'+(resp[P.k]===o[0]?' sel':'')+'" data-v="'+esc(o[0])+'"><span>'+o[1]+'</span>'+SETA+'</button>';});
+      h+='</div>';
+      if(P.k==='area'&&resp.area==='Outros'){h+='<div class="qramo"><label for="qRamo">Qual é o seu ramo de atuação?</label><input id="qRamo" type="text" maxlength="80" autocomplete="off" placeholder="Ex.: clínica odontológica, escola de idiomas" value="'+esc(resp.area_outro||'')+'"><div class="qramo-aviso" id="qRamoAviso" role="alert"></div><button type="button" class="btn" id="qRamoOk" style="width:100%;margin-top:12px">Continuar</button></div>';}
+      h+=(passo>0?'<button type="button" class="qvolta" id="qVolta">'+VOLTA+'Voltar</button>':'');
+      quiz.innerHTML=h;
+      [].forEach.call(quiz.querySelectorAll('.qopt'),function(b){b.addEventListener('click',function(){
+        resp[P.k]=b.getAttribute('data-v');
+        if(P.k==='area'){if(resp.area==='Outros'){mostra();var ci=document.getElementById('qRamo');if(ci)ci.focus();return;}delete resp.area_outro;}
+        if(window.clarity){try{clarity('event','quiz_'+P.k);}catch(_){}}
+        passo++;mostra();naTela();
+      });});
+    }
+    var rOk=document.getElementById('qRamoOk');
+    if(rOk){var rIn=document.getElementById('qRamo'),rAv=document.getElementById('qRamoAviso');
+      var segue=function(){var t=rIn.value.replace(/\s+/g,' ').trim();if(!ramoOk(t)){rAv.textContent=RAMO_ERRO;rIn.focus();return;}resp.area_outro=t;if(window.clarity){try{clarity('event','quiz_area_outro');}catch(_){}}passo++;mostra();naTela();};
+      rOk.addEventListener('click',segue);rIn.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();segue();}});rIn.addEventListener('input',function(){rAv.textContent='';});}
+    var v=document.getElementById('qVolta');
+    if(v)v.addEventListener('click',function(){guarda();passo--;mostra();naTela();});
+  }
+  function guarda(){var n=document.getElementById('nome');if(n){contato.nome=n.value;contato.wpp=document.getElementById('whats').value;contato.email=document.getElementById('email').value;}}
+  /* no celular a altura do card muda a cada pergunta: mantém o topo dele na tela */
+  function naTela(){var r=form.getBoundingClientRect();if(r.top<0||r.top>window.innerHeight*0.5){window.scrollTo({top:window.scrollY+r.top-12,behavior:'smooth'});}}
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();aviso.textContent='';
+    if(passo!==CONTATO||enviando)return;
+    var nome=document.getElementById('nome').value.trim(),w=document.getElementById('whats'),tel=normTel(w.value),email=document.getElementById('email').value.trim();
+    if(nome.length<2){aviso.textContent='Digite o seu nome.';document.getElementById('nome').focus();return;}
+    if(!telOk(tel)){aviso.textContent='Confira o WhatsApp: DDD + número com 9 dígitos, como (11) 99999-9999.';w.focus();return;}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){aviso.textContent='Digite um e-mail válido.';document.getElementById('email').focus();return;}
+    if(!document.getElementById('qAceite').checked){aviso.textContent='Para enviar, marque o aceite de contato e da Política de Privacidade.';return;}
+    if(resp.area==='Outros'&&!ramoOk(resp.area_outro)){aviso.textContent=RAMO_ERRO;return;}
+    if(!CRM_ENDPOINT){aviso.textContent='Falta configurar o envio para o CRM.';return;}
+    var area=CRM_AREA[resp.area]||resp.area||'', icp=AREAS_ICP.indexOf(resp.area)>-1;
+    var data={nome:nome,email:email,whatsapp:tel,produto:PRODUTO,
+      vende_pela_internet:CRM_VENDE[resp.vende]||resp.vende||'',area_atuacao:area,
+      volume_leads:CRM_VOLUME[resp.volume]||resp.volume||'',dor:CRM_DOR[resp.dor]||resp.dor||'',ramo_atuacao:resp.area==='Outros'?(resp.area_outro||''):'',landing_url:location.origin+location.pathname};
+    
+    var corpo=crmPayload(data);corpo.consentGiven=true;corpo._website_url=(document.getElementById('qHp')||{}).value||'';
+    var eventId='lead_'+Date.now()+'_'+Math.floor(Math.random()*1e6); /* mesmo id no navegador e no servidor: o Meta não conta duas vezes */
+    var btn=form.querySelector('button[type=submit]');
+    btn.disabled=true;btn.textContent='Enviando...';enviando=true;
+    fetch(CRM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo)})
+      .then(function(r){if(!r.ok)throw r.status;return r.json().catch(function(){return {};});})
+      .then(function(){
+        if(window.fbq){
+          fbq('track','Lead',{content_name:PRODUTO,content_category:area},{eventID:eventId});
+          if(icp)fbq('trackCustom','LeadICP',{content_name:PRODUTO,content_category:area},{eventID:eventId+'_icp'});
+        }
+        if(window.gtag)gtag('event','generate_lead',{produto:PRODUTO,area:area,icp:icp});
+        if(window.clarity){try{clarity('event','lead_enviado');if(icp)clarity('event','lead_icp');}catch(_){}}
+        var pn=nome.split(' ')[0];
+        form.innerHTML='<div class="ok-crm" role="status"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><h3>Pronto, '+esc(pn)+'!</h3><p>Recebemos os seus dados. Um especialista da LigueLead vai falar com você no WhatsApp.</p></div>';
+      })
+      .catch(function(){enviando=false;btn.disabled=false;btn.textContent=BOTAO;aviso.textContent='Não deu para enviar agora. Tente de novo em instantes.';});
+  });
+  mostra();
+})();
+
+/* Formato do CRM (o mesmo da LP da Black): data com as respostas, utmParams com UTMs, cookies do Meta e página. */
+function crmPayload(lead){
+  var q=new URLSearchParams(location.search), ck=function(n){var m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m?decodeURIComponent(m[1]):'';};
+  var data={}; Object.keys(lead).forEach(function(k){ if(k==='utm'||k==='contato'||k==='respostas') return; data[k]=typeof lead[k]==='object'?JSON.stringify(lead[k]):String(lead[k]); });
+  if(lead.contato){ data.nome=lead.contato.nome; data.email=lead.contato.email; data.whatsapp=lead.contato.whatsapp; }
+  if(lead.respostas){ Object.keys(lead.respostas).forEach(function(k){ data['resp_'+k]=lead.respostas[k]; }); }
+  return { data:data, utmParams:{ utm_source:q.get('utm_source')||'', utm_medium:q.get('utm_medium')||'', utm_campaign:q.get('utm_campaign')||'', utm_content:q.get('utm_content')||'', utm_term:q.get('utm_term')||'', utm_id:q.get('utm_id')||'', fbclid:q.get('fbclid')||'', gclid:q.get('gclid')||'', _fbc:ck('_fbc'), _fbp:ck('_fbp'), landing_url:location.href, referrer:document.referrer }, consentGiven:true };
+}
+</script>
+</body>
+</html>
